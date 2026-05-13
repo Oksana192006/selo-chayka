@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости села Чайка</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        :root {
+            --green-deep: #2d6a4f;
+            --green-forest: #40916c;
+            --green-meadow: #74c69d;
+            --green-light: #b7e4c7;
+            --brown-earth: #7b4b3a;
+            --brown-wood: #a57c5c;
+            --cream-warm: #fff9e6;
+            --cream-soft: #f8f0d5;
+            --text-dark: #2d3e2d;
+            --text-soft: #4a5b4a;
+            --bg-main: #f5f9f2;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 20px rgba(45, 106, 79, 0.1);
+            --gradient-header: linear-gradient(135deg, #2d6a4f 0%, #40916c 50%, #74c69d 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff 0%, #fff9e6 100%);
+            --border-color: #b7e4c7;
+        }
+
+        body.dark-theme {
+            --green-deep: #1e4a3a;
+            --green-forest: #2c6e4f;
+            --green-meadow: #4c8b6c;
+            --green-light: #2c5a44;
+            --text-dark: #e8f0e8;
+            --text-soft: #c0d0c0;
+            --bg-main: #1a2a1a;
+            --card-bg: #2a3a2a;
+            --cream-warm: #2a3a2a;
+            --cream-soft: #2a3a2a;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --gradient-header: linear-gradient(135deg, #1e4a3a 0%, #2c6e4f 100%);
+            --gradient-card: linear-gradient(145deg, #2a3a2a 0%, #1e2e1e 100%);
+            --border-color: #3a5a3a;
+        }
+
+        body.visual-impairment {
+            --green-deep: #000000;
+            --green-forest: #000000;
+            --green-meadow: #ffffff;
+            --green-light: #cccccc;
+            --text-dark: #000000;
+            --text-soft: #000000;
+            --bg-main: #ffffff;
+            --card-bg: #ffffff;
+            --cream-warm: #ffffff;
+            --cream-soft: #ffffff;
+            --gradient-header: #000000;
+            --gradient-card: #ffffff;
+            --border-color: #000000;
+            --shadow: none;
+            font-size: 18px;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+
+        body.visual-impairment .btn,
+        body.visual-impairment .nav-link,
+        body.visual-impairment .upload-btn {
+            font-size: 1rem;
+            padding: 0.8rem 1.5rem;
+        }
+
+        body.visual-impairment .news-title {
+            font-size: 1.4rem;
+        }
+
+        body.visual-impairment .news-content {
+            font-size: 1.1rem;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Montserrat', system-ui, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .top-bar {
+            background: var(--green-deep);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--green-meadow);
+        }
+
+        .access-btn, .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .access-btn:hover, .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.02);
+        }
+
+        .access-btn.active, .theme-btn.active {
+            background: var(--green-meadow);
+            color: var(--green-deep);
+        }
+
+        .header {
+            background: var(--gradient-header);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path fill="white" d="M10,60 Q30,30 50,40 Q70,50 90,30 L90,100 L10,100 Z"/></svg>');
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 40, 0, 0.3);
+            position: relative;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            position: relative;
+        }
+
+        .nav {
+            background: var(--card-bg);
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--green-forest);
+        }
+
+        .nav-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: var(--green-light);
+            border-color: var(--green-meadow);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: var(--green-deep);
+            color: white;
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
+        }
+
+        .nav-link i {
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            min-height: 50vh;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--green-deep);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-forest);
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--green-deep);
+            color: var(--green-deep);
+        }
+
+        .btn-outline:hover {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: scale(1.02);
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--green-deep);
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-modal:hover {
+            color: var(--green-deep);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            background: var(--bg-main);
+            color: var(--text-dark);
+        }
+
+        textarea.form-control {
+            border-radius: 20px;
+            resize: vertical;
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: var(--gradient-card);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(45, 106, 79, 0.2);
+        }
+
+        .news-image {
+            height: 240px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.08);
+        }
+
+        .no-image {
+            height: 240px;
+            background: linear-gradient(135deg, var(--green-light) 0%, var(--cream-warm) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .no-image i {
+            font-size: 4rem;
+            color: var(--green-deep);
+            opacity: 0.5;
+        }
+
+        /* БЕЙДЖ ТИПА НОВОСТИ НА КАРТИНКЕ */
+        .news-type-badge-on-image {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .news-type-badge-on-image.emergency {
+            background: rgba(220, 38, 38, 0.9);
+        }
+
+        .news-type-badge-on-image.holiday {
+            background: rgba(245, 158, 11, 0.9);
+        }
+
+        .news-type-badge-on-image.regular {
+            background: rgba(34, 197, 94, 0.9);
+        }
+
+        .news-header {
+            padding: 1.5rem;
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* МАЛЕНЬКАЯ ИКОНКА ТИПА НОВОСТИ В ЗАГОЛОВКЕ */
+        .news-type-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .news-type-icon.emergency {
+            background: #dc2626;
+            color: white;
+        }
+
+        .news-type-icon.holiday {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .news-type-icon.regular {
+            background: #10b981;
+            color: white;
+        }
+
+        .news-meta {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .news-meta i {
+            margin-right: 0.3rem;
+        }
+
+        .news-body {
+            padding: 1.5rem;
+        }
+
+        .news-content {
+            color: var(--text-soft);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .news-details {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px dashed var(--border-color);
+            background: rgba(183, 228, 199, 0.2);
+            padding: 1rem;
+            border-radius: 16px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-soft);
+            font-size: 0.9rem;
+        }
+
+        .detail-item i {
+            color: var(--green-forest);
+            width: 20px;
+        }
+
+        .card-admin-actions {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+            color: var(--text-soft);
+            grid-column: 1/-1;
+            background: var(--cream-warm);
+            border-radius: 40px;
+            border: 2px dashed var(--border-color);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--green-meadow);
+        }
+
+        .empty-state h3 {
+            font-size: 1.8rem;
+            color: var(--green-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        .alert {
+            padding: 0.8rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            border-left: 4px solid #ef4444;
+        }
+
+        .footer {
+            background: var(--green-deep);
+            color: white;
+            padding: 2.5rem 0 1.5rem;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: "🌾🌾🌾";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            font-size: 3rem;
+            opacity: 0.1;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--green-light);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-link, .footer-contact {
+            color: #e2e8f0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--green-light);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-link {
+                justify-content: center;
+            }
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .top-bar {
+                justify-content: center;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-links {
+                align-items: center;
+            }
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <button id="theme-light" class="theme-btn active">
+            <i class="fas fa-sun"></i> Светлая
+        </button>
+        <button id="theme-dark" class="theme-btn">
+            <i class="fas fa-moon"></i> Темная
+        </button>
+        <button id="visual-impairment-btn" class="access-btn">
+            <i class="fas fa-eye"></i> Версия для слабовидящих
+        </button>
+    </div>
+
+    <header class="header">
+        <h1>📄 Новости</h1>
+        <p>Актуальные события и происшествия нашего села</p>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-links">
+                <a href="/" class="nav-link">
+                    <i class="fas fa-home"></i> Главная
+                </a>
+                <a href="/news" class="nav-link active">
+                    <i class="fas fa-newspaper"></i> Новости
+                </a>
+                <a href="/announcements" class="nav-link">
+                    <i class="fas fa-bullhorn"></i> Объявления
+                </a>
+                <a href="/events" class="nav-link">
+                    <i class="fas fa-calendar-alt"></i> События
+                </a>
+                <a href="/forum" class="nav-link">
+                    <i class="fas fa-comments"></i> Форум
+                </a>
+                <a href="/contacts" class="nav-link">
+                    <i class="fas fa-address-book"></i> Контакты
+                </a>
+                <a href="/historical" class="nav-link">
+                    <i class="fas fa-scroll"></i> Летопись
+                </a>
+                <a href="/attractions" class="nav-link">
+                    <i class="fas fa-landmark"></i> Достопримечательности
+                </a>
+                <a href="/honor_board" class="nav-link">
+                    <i class="fas fa-award"></i> Доска почета
+                </a>
+                <a href="/documents" class="nav-link"><i class="fas fa-file-alt"></i> Документы</a>
+                {% if is_logged_in and is_admin %}
+                <a href="/admin/users" class="nav-link" style="background: #f59e0b; color: white;">
+                    <i class="fas fa-shield-alt"></i> Админ-панель
+                </a>
+                {% endif %}
+                {% if is_logged_in %}
+                <a href="/logout" class="nav-link" style="background: #e74c3c; color: white;">
+                    <i class="fas fa-sign-out-alt"></i> Выйти
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h2 class="page-title">
+                <i class="fas fa-newspaper"></i> Все новости
+            </h2>
+            {% if is_admin %}
+            <div class="admin-actions">
+                <button class="btn btn-primary" onclick="showCreateNewsModal()">
+                    <i class="fas fa-plus"></i> Создать новость
+                </button>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="news-grid">
+            {% if news and news is iterable and news|length > 0 %}
+                {% for item in news %}
+                {% if item is mapping %}
+                <div class="news-card" data-news-id="{{ item.ID_news }}">
+                    <div class="news-image">
+                        {% if item.photo_path is defined and item.photo_path %}
+                        <img src="{{ item.photo_path }}"
+                             alt="{{ item.Title if item.Title is defined and item.Title else 'Фото новости' }}"
+                             onerror="this.style.display='none'; this.parentElement.classList.add('no-image'); this.parentElement.innerHTML='<i class=\"fas fa-image\"></i>';">
+                        {% else %}
+                        <div class="news-image no-image">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        {% endif %}
+                        <!-- БЕЙДЖ ТИПА НОВОСТИ НА КАРТИНКЕ -->
+                        <div class="news-type-badge-on-image {% if item.News_type == 'emergency' %}emergency{% elif item.News_type == 'holiday' %}holiday{% else %}regular{% endif %}">
+                            {% if item.News_type == 'emergency' %}
+                                🚨
+                            {% elif item.News_type == 'holiday' %}
+                                🎉
+                            {% else %}
+                                📰
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="news-header">
+                        <h3 class="news-title">
+                        </h3>
+                        <div class="news-meta">
+                            <span>
+                                <i class="far fa-calendar"></i>
+                                {{ item.Publication_date if item.Publication_date is defined and item.Publication_date else 'не указана' }}
+                            </span>
+                            <span>
+                                <i class="fas fa-user"></i>
+                                {{ item.author if item.author is defined and item.author else 'Неизвестный автор' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="news-body">
+                        <div class="news-content">
+                            {{ item.Body if item.Body is defined and item.Body else 'Содержание новости отсутствует' }}
+                        </div>
+
+                        <div class="news-details">
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>{{ item.Event_location if item.Event_location is defined and item.Event_location else 'Место не указано' }}</span>
+                            </div>
+                            {% if item.Information_source is defined and item.Information_source %}
+                            <div class="detail-item">
+                                <i class="fas fa-newspaper"></i>
+                                <span>Источник: {{ item.Information_source }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        {% if is_admin %}
+                        <div class="card-admin-actions">
+                            <button class="btn btn-outline btn-sm" onclick="editNews({{ item.ID_news }})">
+                                <i class="fas fa-edit"></i> Редактировать
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteNews({{ item.ID_news }})">
+                                <i class="fas fa-trash"></i> Удалить
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% else %}
+                <div style="background: #fee; padding: 1.5rem; border-radius: 16px; grid-column: 1/-1;">
+                    <p>❌ Ошибка формата данных: {{ item }}</p>
+                </div>
+                {% endif %}
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>Новостей пока нет</h3>
+                    <p>Следите за обновлениями или добавьте первую новость</p>
+                    {% if is_admin %}
+                    <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="showCreateNewsModal()">
+                        <i class="fas fa-plus"></i> Создать новость
+                    </button>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>🌾 Село Чайка</h3>
+                    <p>Информационный портал для жителей и гостей</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <div class="footer-links">
+                        <a href="/news" class="footer-link"><i class="fas fa-newspaper"></i> Новости</a>
+                        <a href="/announcements" class="footer-link"><i class="fas fa-bullhorn"></i> Объявления</a>
+                        <a href="/events" class="footer-link"><i class="fas fa-calendar-alt"></i> События</a>
+                        <a href="/forum" class="footer-link"><i class="fas fa-comments"></i> Форум</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <div class="footer-links">
+                        <span class="footer-contact"><i class="fas fa-envelope"></i> infochaika@mail.ru</span>
+                        <span class="footer-contact"><i class="fas fa-phone"></i> +7 (34259) 3-41-37</span>
+                        <span class="footer-contact"><i class="fas fa-map-marker-alt"></i> Пермский край, Уинский округ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © {{ year }} Портал села Чайка
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div id="newsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Создание новости</h3>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="newsForm">
+                <input type="hidden" id="news_id">
+                <div class="form-group">
+                    <label>Заголовок *</label>
+                    <input type="text" id="news_title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Текст новости *</label>
+                    <textarea id="news_body" class="form-control" rows="6" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Тип новости</label>
+                    <select id="news_type" class="form-control">
+                        <option value="regular">📰 Обычное</option>
+                        <option value="emergency">🚨 Срочное</option>
+                        <option value="holiday">🎉 Праздничное</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Место проведения/события</label>
+                    <input type="text" id="event_location" class="form-control" placeholder="Например: Дом культуры, ул. Центральная...">
+                </div>
+                <div class="form-group">
+                    <label>Источник информации</label>
+                    <input type="text" id="information_source" class="form-control" placeholder="Например: Администрация села, ОВД...">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Сохранить</button>
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-theme');
+                localStorage.setItem('theme', 'light');
+            }
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = theme === 'dark' ? 'theme-dark' : 'theme-light';
+            document.getElementById(activeBtn).classList.add('active');
+        }
+
+        function setVisualImpairment(enabled) {
+            if (enabled) {
+                document.body.classList.add('visual-impairment');
+                localStorage.setItem('visualImpairment', 'true');
+            } else {
+                document.body.classList.remove('visual-impairment');
+                localStorage.setItem('visualImpairment', 'false');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') setTheme('dark');
+        else setTheme('light');
+
+        const savedVI = localStorage.getItem('visualImpairment');
+        if (savedVI === 'true') {
+            document.body.classList.add('visual-impairment');
+            document.getElementById('visual-impairment-btn').classList.add('active');
+        }
+
+        document.getElementById('theme-light').addEventListener('click', () => setTheme('light'));
+        document.getElementById('theme-dark').addEventListener('click', () => setTheme('dark'));
+
+        document.getElementById('visual-impairment-btn').addEventListener('click', function() {
+            const isActive = document.body.classList.contains('visual-impairment');
+            if (isActive) {
+                setVisualImpairment(false);
+                this.classList.remove('active');
+            } else {
+                setVisualImpairment(true);
+                this.classList.add('active');
+            }
+        });
+
+        function showAlert(message, type) {
+            const container = document.querySelector('.container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            container.insertBefore(alert, container.firstChild);
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        function showCreateNewsModal() {
+            document.getElementById('modalTitle').textContent = '➕ Создание новости';
+            document.getElementById('news_id').value = '';
+            document.getElementById('news_title').value = '';
+            document.getElementById('news_body').value = '';
+            document.getElementById('news_type').value = 'regular';
+            document.getElementById('event_location').value = '';
+            document.getElementById('information_source').value = '';
+            document.getElementById('newsModal').classList.add('show');
+        }
+
+        async function editNews(newsId) {
+            try {
+                const response = await fetch(`/api/news/${newsId}`);
+                const news = await response.json();
+
+                document.getElementById('modalTitle').textContent = '✏️ Редактирование новости';
+                document.getElementById('news_id').value = news.ID_news;
+                document.getElementById('news_title').value = news.Title;
+                document.getElementById('news_body').value = news.Body;
+                document.getElementById('news_type').value = news.News_type || 'regular';
+                document.getElementById('event_location').value = news.Event_location || '';
+                document.getElementById('information_source').value = news.Information_source || '';
+                document.getElementById('newsModal').classList.add('show');
+            } catch (error) {
+                showAlert('Ошибка загрузки данных новости', 'error');
+            }
+        }
+
+        async function deleteNews(newsId) {
+            if (!confirm('Вы уверены, что хотите удалить эту новость?')) return;
+
+            try {
+                const response = await fetch(`/api/news/${newsId}`, { method: 'DELETE' });
+                if (response.ok) {
+                    showAlert('Новость успешно удалена', 'success');
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    const data = await response.json();
+                    showAlert(data.error || 'Ошибка при удалении', 'error');
+                }
+            } catch (error) {
+                showAlert('Ошибка соединения с сервером', 'error');
+            }
+        }
+
+        document.getElementById('newsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const newsId = document.getElementById('news_id').value;
+            const title = document.getElementById('news_title').value;
+            const body = document.getElementById('news_body').value;
+            const newsType = document.getElementById('news_type').value;
+            const eventLocation = document.getElementById('event_location').value;
+            const infoSource = document.getElementById('information_source').value;
+
+            if (newsId) {
+                try {
+                    const getResponse = await fetch(`/api/news/${newsId}`);
+                    const newsData = await getResponse.json();
+
+                    const contentResponse = await fetch(`/api/content/${newsData.ID_content}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ title: title, body: body })
+                    });
+
+                    if (contentResponse.ok) {
+                        const newsResponse = await fetch(`/api/news/${newsId}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                news_type: newsType,
+                                event_location: eventLocation,
+                                information_source: infoSource
+                            })
+                        });
+
+                        if (newsResponse.ok) {
+                            showAlert('Новость обновлена', 'success');
+                            closeModal();
+                            setTimeout(() => location.reload(), 1000);
+                        } else {
+                            showAlert('Ошибка обновления новости', 'error');
+                        }
+                    } else {
+                        showAlert('Ошибка обновления контента', 'error');
+                    }
+                } catch (error) {
+                    showAlert('Ошибка: ' + error, 'error');
+                }
+            } else {
+                try {
+                    const contentResponse = await fetch('/api/content', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            title: title,
+                            body: body,
+                            content_type: 'news'
+                        })
+                    });
+
+                    const contentResult = await contentResponse.json();
+
+                    if (contentResponse.ok && contentResult.content_id) {
+                        const newsResponse = await fetch('/api/news', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                news_type: newsType,
+                                event_location: eventLocation,
+                                information_source: infoSource,
+                                FK_content: contentResult.content_id
+                            })
+                        });
+
+                        if (newsResponse.ok) {
+                            showAlert('Новость успешно создана!', 'success');
+                            closeModal();
+                            setTimeout(() => location.reload(), 1000);
+                        } else {
+                            const newsError = await newsResponse.json();
+                            showAlert('Ошибка создания новости: ' + (newsError.error || 'Неизвестная ошибка'), 'error');
+                        }
+                    } else {
+                        showAlert('Ошибка создания контента: ' + (contentResult.error || 'Неизвестная ошибка'), 'error');
+                    }
+                } catch (error) {
+                    console.error('Ошибка:', error);
+                    showAlert('Ошибка соединения с сервером', 'error');
+                }
+            }
+        });
+
+        function closeModal() {
+            document.getElementById('newsModal').classList.remove('show');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('newsModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

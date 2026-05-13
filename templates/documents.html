@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Документы - Село Чайка</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        :root {
+            --green-deep: #2d6a4f;
+            --green-forest: #40916c;
+            --green-meadow: #74c69d;
+            --green-light: #b7e4c7;
+            --text-dark: #2d3e2d;
+            --text-soft: #4a5b4a;
+            --bg-main: #f5f9f2;
+            --card-bg: #ffffff;
+            --gradient-header: linear-gradient(135deg, #2d6a4f 0%, #40916c 50%, #74c69d 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff 0%, #fff9e6 100%);
+            --border-color: #b7e4c7;
+            --shadow: 0 4px 20px rgba(45, 106, 79, 0.1);
+        }
+
+        body.dark-theme {
+            --green-deep: #1e4a3a;
+            --green-forest: #2c6e4f;
+            --green-meadow: #4c8b6c;
+            --green-light: #2c5a44;
+            --text-dark: #e8f0e8;
+            --text-soft: #c0d0c0;
+            --bg-main: #1a2a1a;
+            --card-bg: #2a3a2a;
+            --gradient-card: linear-gradient(145deg, #2a3a2a 0%, #1e2e1e 100%);
+            --border-color: #3a5a3a;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        body.visual-impairment {
+            --green-deep: #000000;
+            --green-forest: #000000;
+            --green-meadow: #ffffff;
+            --text-dark: #000000;
+            --text-soft: #000000;
+            --bg-main: #ffffff;
+            --card-bg: #ffffff;
+            --border-color: #000000;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .top-bar {
+            background: var(--green-deep);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--green-meadow);
+        }
+
+        .access-btn, .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .access-btn:hover, .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .access-btn.active, .theme-btn.active {
+            background: var(--green-meadow);
+            color: var(--green-deep);
+        }
+
+        .header {
+            background: var(--gradient-header);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .nav {
+            background: var(--card-bg);
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--green-forest);
+        }
+
+        .nav-links {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            padding: 0 1rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            min-height: 50vh;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--green-deep);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-forest);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--green-deep);
+            color: var(--green-deep);
+        }
+
+        .btn-outline:hover {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-outline.active {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .document-card {
+            background: var(--gradient-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .document-header {
+            padding: 1rem;
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .document-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .document-meta {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .document-body {
+            padding: 1rem;
+        }
+
+        .document-content {
+            color: var(--text-soft);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .document-type-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .type-npa {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .type-report {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .type-activity {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .document-file {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: var(--green-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .download-btn {
+            background: var(--green-deep);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .download-btn:hover {
+            background: var(--green-forest);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 0.8rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-label {
+            background: var(--green-meadow);
+            color: var(--green-deep);
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .upload-label:hover {
+            background: var(--green-forest);
+            color: white;
+        }
+
+        .card-admin-actions {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-soft);
+            grid-column: 1/-1;
+            background: var(--card-bg);
+            border-radius: 30px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--green-meadow);
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 3rem;
+            grid-column: 1/-1;
+        }
+
+        .loading-spinner i {
+            font-size: 3rem;
+            color: var(--green-meadow);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            color: var(--green-deep);
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            background: var(--bg-main);
+            color: var(--text-dark);
+        }
+
+        textarea.form-control {
+            border-radius: 20px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .alert {
+            padding: 0.8rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        .footer {
+            background: var(--green-deep);
+            color: white;
+            padding: 2.5rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--green-light);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-link, .footer-contact {
+            color: #e2e8f0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 2px solid rgba(255,255,255,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <button id="theme-light" class="theme-btn active"><i class="fas fa-sun"></i> Светлая</button>
+        <button id="theme-dark" class="theme-btn"><i class="fas fa-moon"></i> Темная</button>
+        <button id="visual-impairment-btn" class="access-btn"><i class="fas fa-eye"></i> Версия для слабовидящих</button>
+    </div>
+
+    <header class="header">
+        <h1>📄 Официальные документы</h1>
+        <p>Нормативно-правовые акты, бюджет и отчёты о деятельности</p>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-links">
+            <a href="/" class="nav-link"><i class="fas fa-home"></i> Главная</a>
+            <a href="/news" class="nav-link"><i class="fas fa-newspaper"></i> Новости</a>
+            <a href="/announcements" class="nav-link"><i class="fas fa-bullhorn"></i> Объявления</a>
+            <a href="/events" class="nav-link"><i class="fas fa-calendar-alt"></i> События</a>
+            <a href="/forum" class="nav-link"><i class="fas fa-comments"></i> Форум</a>
+            <a href="/contacts" class="nav-link"><i class="fas fa-address-book"></i> Контакты</a>
+            <a href="/historical" class="nav-link"><i class="fas fa-scroll"></i> История</a>
+            <a href="/attractions" class="nav-link"><i class="fas fa-landmark"></i> Достопримечательности</a>
+            <a href="/honor_board" class="nav-link"><i class="fas fa-award"></i> Доска почета</a>
+            <a href="/documents" class="nav-link active"><i class="fas fa-file-alt"></i> Документы</a>
+            {% if is_logged_in and is_admin %}
+            <a href="/admin/users" class="nav-link" style="background: #f59e0b; color: white;">
+                <i class="fas fa-shield-alt"></i> Админ-панель
+            </a>
+            {% endif %}
+            {% if is_logged_in %}
+            <a href="/logout" class="nav-link" style="background: #e74c3c; color: white;">
+                <i class="fas fa-sign-out-alt"></i> Выйти
+            </a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h2 class="page-title">
+                <i class="fas fa-file-alt"></i> Все документы
+            </h2>
+            <div class="filter-bar">
+                <button class="btn btn-outline filter-btn active" data-type="all">Все</button>
+                <button class="btn btn-outline filter-btn" data-type="npa">Нормативные акты (НПА)</button>
+                <button class="btn btn-outline filter-btn" data-type="report">Бюджет и отчёты</button>
+                <button class="btn btn-outline filter-btn" data-type="activity">Отраслевые отчёты</button>
+                {% if is_admin %}
+                <button class="btn btn-primary" onclick="showAddDocumentModal()">
+                    <i class="fas fa-plus"></i> Добавить документ
+                </button>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="documents-grid" id="documentsList">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-pulse"></i>
+                <p>Загрузка документов...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>🌾 Село Чайка</h3>
+                    <p>Информационный портал для жителей и гостей</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <div class="footer-links">
+                        <a href="/documents" class="footer-link"><i class="fas fa-file-alt"></i> Документы</a>
+                        <a href="/news" class="footer-link"><i class="fas fa-newspaper"></i> Новости</a>
+                        <a href="/events" class="footer-link"><i class="fas fa-calendar-alt"></i> События</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <div class="footer-links">
+                        <span class="footer-contact"><i class="fas fa-envelope"></i> infochaika@mail.ru</span>
+                        <span class="footer-contact"><i class="fas fa-phone"></i> +7 (34259) 3-41-37</span>
+                        <span class="footer-contact"><i class="fas fa-map-marker-alt"></i> Пермский край, Уинский округ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © {{ year }} Портал села Чайка
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно -->
+    <div id="documentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Добавление документа</h3>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="documentForm">
+                <input type="hidden" id="doc_id">
+                <div class="form-group">
+                    <label>Название *</label>
+                    <input type="text" id="doc_title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Текст / Описание *</label>
+                    <textarea id="doc_body" class="form-control" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Тип документа *</label>
+                    <select id="doc_type" class="form-control" required>
+                        <option value="npa">Нормативно-правовой акт (НПА)</option>
+                        <option value="report">Бюджет и отчёты</option>
+                        <option value="activity">Отраслевые отчёты (ЖКХ, культура и т.д.)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Место / Организация</label>
+                    <input type="text" id="event_location" class="form-control" placeholder="Например: Администрация, Совет депутатов">
+                </div>
+                <div class="form-group">
+                    <label>Источник информации</label>
+                    <input type="text" id="information_source" class="form-control" placeholder="Например: Финансовый отдел">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // === ФУНКЦИЯ ПРИНУДИТЕЛЬНОГО ОБНОВЛЕНИЯ ===
+        async function forceRefresh() {
+            try {
+                await fetch('/api/cache/clear-all', { method: 'POST' });
+                console.log('✅ Кеш очищен');
+            } catch(e) {
+                console.log('Ошибка очистки кеша:', e);
+            }
+            setTimeout(() => {
+                location.reload();
+            }, 500);
+        }
+
+        // Тема
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-theme');
+                localStorage.setItem('theme', 'light');
+            }
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(theme === 'dark' ? 'theme-dark' : 'theme-light').classList.add('active');
+        }
+
+        function setVisualImpairment(enabled) {
+            if (enabled) {
+                document.body.classList.add('visual-impairment');
+                localStorage.setItem('visualImpairment', 'true');
+            } else {
+                document.body.classList.remove('visual-impairment');
+                localStorage.setItem('visualImpairment', 'false');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') setTheme('dark');
+        else setTheme('light');
+
+        const savedVI = localStorage.getItem('visualImpairment');
+        if (savedVI === 'true') {
+            document.body.classList.add('visual-impairment');
+            document.getElementById('visual-impairment-btn').classList.add('active');
+        }
+
+        document.getElementById('theme-light').addEventListener('click', () => setTheme('light'));
+        document.getElementById('theme-dark').addEventListener('click', () => setTheme('dark'));
+        document.getElementById('visual-impairment-btn').addEventListener('click', function() {
+            const isActive = document.body.classList.contains('visual-impairment');
+            setVisualImpairment(!isActive);
+            this.classList.toggle('active');
+        });
+
+        // Документы
+        let currentFilter = 'all';
+        let isLoading = false;
+        let allDocuments = [];
+
+        function getTypeLabel(type) {
+            switch(type) {
+                case 'npa': return { name: 'НПА', class: 'type-npa' };
+                case 'report': return { name: 'Бюджет/Отчёт', class: 'type-report' };
+                case 'activity': return { name: 'Отраслевой отчёт', class: 'type-activity' };
+                default: return { name: 'Документ', class: '' };
+            }
+        }
+
+        function showAlert(message, type) {
+            const container = document.querySelector('.container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            container.insertBefore(alert, container.firstChild);
+            setTimeout(() => alert.remove(), 3000);
+        }
+
+        async function loadDocuments() {
+            if (isLoading) return;
+            isLoading = true;
+
+            const container = document.getElementById('documentsList');
+            container.innerHTML = `
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-pulse"></i>
+                    <p>Загрузка документов...</p>
+                </div>
+            `;
+
+            try {
+                let url = '/api/documents';
+                if (currentFilter !== 'all') {
+                    url = `/api/documents/${currentFilter}`;
+                }
+
+                console.log('Загрузка:', url);
+                const response = await fetch(url);
+                const documents = await response.json();
+                console.log('Получено документов:', documents.length);
+
+                allDocuments = documents;
+                renderDocuments(allDocuments);
+            } catch (error) {
+                console.error('Ошибка загрузки:', error);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Ошибка загрузки</h3>
+                        <p>Не удалось загрузить документы</p>
+                    </div>
+                `;
+            } finally {
+                isLoading = false;
+            }
+        }
+
+        function renderDocuments(documents) {
+            const container = document.getElementById('documentsList');
+            const isAdmin = {% if is_admin %}true{% else %}false{% endif %};
+
+            if (!documents || documents.length === 0) {
+                const buttonHtml = isAdmin ? '<button class="btn btn-primary" onclick="showAddDocumentModal()">Добавить первый документ</button>' : '';
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-folder-open"></i>
+                        <h3>Документов пока нет</h3>
+                        <p>В этом разделе будут публиковаться официальные документы и отчёты</p>
+                        ${buttonHtml}
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = documents.map(doc => {
+                const typeInfo = getTypeLabel(doc.News_type);
+                const hasFile = doc.file_path && doc.file_path !== null;
+
+                return `
+                    <div class="document-card" data-doc-id="${doc.ID_news}">
+                        <div class="document-header">
+                            <div class="document-type-badge ${typeInfo.class}">${typeInfo.name}</div>
+                            <div class="document-title">${escapeHtml(doc.Title)}</div>
+                            <div class="document-meta">
+                                <span><i class="far fa-calendar"></i> ${doc.Publication_date || 'Дата не указана'}</span>
+                                <span><i class="fas fa-user"></i> ${doc.author || 'Администрация'}</span>
+                                ${doc.Event_location ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(doc.Event_location)}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="document-body">
+                            <div class="document-content">
+                                ${escapeHtml(doc.Body).substring(0, 200)}${doc.Body && doc.Body.length > 200 ? '...' : ''}
+                            </div>
+
+                            <!-- Блок с файлом -->
+                            <div class="document-file">
+                                ${hasFile ? `
+                                    <span><i class="fas fa-file-pdf"></i> ${escapeHtml(doc.file_name || 'Документ.pdf')}</span>
+                                    <a href="${doc.file_path}" class="download-btn" target="_blank">
+                                        <i class="fas fa-download"></i> Скачать PDF
+                                    </a>
+                                    ${isAdmin ? `
+                                        <button class="btn btn-outline btn-sm" onclick="deleteFile(${doc.ID_news})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    ` : ''}
+                                ` : isAdmin ? `
+                                    <div class="upload-area" id="upload-area-${doc.ID_news}">
+                                        <label class="upload-label" for="file-${doc.ID_news}">
+                                            <i class="fas fa-upload"></i> Прикрепить PDF
+                                        </label>
+                                        <input type="file" class="file-input" id="file-${doc.ID_news}" accept=".pdf" onchange="uploadFile(${doc.ID_news}, this)">
+                                        <small style="display: block; margin-top: 0.5rem;">Поддерживаются только PDF файлы</small>
+                                    </div>
+                                ` : '<span><i class="fas fa-file-pdf"></i> Файл не прикреплён</span>'}
+                            </div>
+
+                            ${isAdmin ? `
+                            <div class="card-admin-actions">
+                                <button class="btn btn-outline btn-sm" onclick="editDocument(${doc.ID_news})">
+                                    <i class="fas fa-edit"></i> Редактировать
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteDocument(${doc.ID_news})">
+                                    <i class="fas fa-trash"></i> Удалить
+                                </button>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function closeModal() {
+            document.getElementById('documentModal').classList.remove('show');
+        }
+
+        function showAddDocumentModal() {
+            document.getElementById('modalTitle').textContent = 'Добавление документа';
+            document.getElementById('doc_id').value = '';
+            document.getElementById('doc_title').value = '';
+            document.getElementById('doc_body').value = '';
+            document.getElementById('doc_type').value = 'npa';
+            document.getElementById('event_location').value = '';
+            document.getElementById('information_source').value = '';
+            document.getElementById('documentModal').classList.add('show');
+        }
+
+        async function editDocument(docId) {
+            try {
+                const response = await fetch(`/api/documents/${docId}`);
+                const doc = await response.json();
+                document.getElementById('modalTitle').textContent = 'Редактирование документа';
+                document.getElementById('doc_id').value = doc.ID_news;
+                document.getElementById('doc_title').value = doc.Title;
+                document.getElementById('doc_body').value = doc.Body;
+                document.getElementById('doc_type').value = doc.News_type;
+                document.getElementById('event_location').value = doc.Event_location || '';
+                document.getElementById('information_source').value = doc.Information_source || '';
+                document.getElementById('documentModal').classList.add('show');
+            } catch (error) {
+                showAlert('Ошибка загрузки документа', 'error');
+            }
+        }
+
+        async function deleteDocument(docId) {
+            if (!confirm('Удалить этот документ?')) return;
+            const response = await fetch(`/api/documents/${docId}`, { method: 'DELETE' });
+            if (response.ok) {
+                showAlert('Документ удалён', 'success');
+                await forceRefresh();
+            } else {
+                showAlert('Ошибка удаления', 'error');
+            }
+        }
+
+        async function uploadFile(docId, input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            if (!file.name.toLowerCase().endsWith('.pdf')) {
+                showAlert('Можно загружать только PDF файлы', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                showAlert('Загрузка файла...', 'success');
+                const response = await fetch(`/api/documents/${docId}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    showAlert('Файл успешно загружен', 'success');
+                    await forceRefresh();
+                } else {
+                    const error = await response.json();
+                    showAlert('Ошибка: ' + (error.error || 'Неизвестная ошибка'), 'error');
+                }
+            } catch (error) {
+                showAlert('Ошибка загрузки файла', 'error');
+            }
+        }
+
+        async function deleteFile(docId) {
+            if (!confirm('Удалить прикреплённый файл?')) return;
+
+            try {
+                const response = await fetch(`/api/documents/${docId}/file`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    showAlert('Файл удалён', 'success');
+                    await forceRefresh();
+                } else {
+                    showAlert('Ошибка удаления файла', 'error');
+                }
+            } catch (error) {
+                showAlert('Ошибка удаления файла', 'error');
+            }
+        }
+
+        document.getElementById('documentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const docId = document.getElementById('doc_id').value;
+            const data = {
+                title: document.getElementById('doc_title').value,
+                body: document.getElementById('doc_body').value,
+                doc_type: document.getElementById('doc_type').value,
+                event_location: document.getElementById('event_location').value,
+                information_source: document.getElementById('information_source').value
+            };
+
+            const url = docId ? `/api/documents/${docId}` : '/api/documents/create';
+            const method = docId ? 'PUT' : 'POST';
+
+            const response = await fetch(url, {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                showAlert(docId ? 'Документ обновлён' : 'Документ создан', 'success');
+                closeModal();
+                await forceRefresh();
+            } else {
+                const error = await response.json();
+                showAlert('Ошибка: ' + (error.error || 'Неизвестная ошибка'), 'error');
+            }
+        });
+
+        // Обработчики фильтров
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.type;
+                loadDocuments();
+            });
+        });
+
+        // Загружаем документы при загрузке страницы
+        loadDocuments();
+    </script>
+</body>
+</html>

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доска почета - Портал села Чайка</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green-deep: #2d6a4f;
+            --green-forest: #40916c;
+            --green-meadow: #74c69d;
+            --green-light: #b7e4c7;
+            --cream-warm: #fff9e6;
+            --text-dark: #2d3e2d;
+            --text-soft: #4a5b4a;
+            --shadow: 0 4px 20px rgba(45, 106, 79, 0.1);
+            --gradient-header: linear-gradient(135deg, #2d6a4f 0%, #40916c 50%, #74c69d 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff 0%, #fff9e6 100%);
+            --gold: #f59e0b;
+        }
+
+        body.dark-theme {
+            --green-deep: #1e4a3a;
+            --green-forest: #2c6e4f;
+            --green-meadow: #4c8b6c;
+            --green-light: #2c5a44;
+            --text-dark: #e8f0e8;
+            --text-soft: #c0d0c0;
+            --bg-main: #1a2a1a;
+            --card-bg: #2a3a2a;
+            --cream-warm: #2a3a2a;
+            --gradient-header: linear-gradient(135deg, #1e4a3a 0%, #2c6e4f 100%);
+            --gradient-card: linear-gradient(145deg, #2a3a2a 0%, #1e2e1e 100%);
+            --border-color: #3a5a3a;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        body.visual-impairment {
+            --green-deep: #000000;
+            --green-forest: #000000;
+            --green-meadow: #ffffff;
+            --text-dark: #000000;
+            --text-soft: #000000;
+            --bg-main: #ffffff;
+            --card-bg: #ffffff;
+            --border-color: #000000;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        body.visual-impairment .btn,
+        body.visual-impairment .nav-link {
+            font-size: 1rem;
+            padding: 0.8rem 1.5rem;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #f5f9f2;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Верхняя панель с кнопками */
+        .top-bar {
+            background: var(--green-deep);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--green-meadow);
+        }
+
+        .access-btn, .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .access-btn:hover, .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.02);
+        }
+
+        .access-btn.active, .theme-btn.active {
+            background: var(--green-meadow);
+            color: var(--green-deep);
+        }
+
+        .header {
+            background: var(--gradient-header);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav {
+            background: white;
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--green-forest);
+        }
+
+        .nav-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: var(--green-light);
+            border-color: var(--green-meadow);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: var(--green-deep);
+            color: white;
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
+        }
+
+        .nav-link i {
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--green-deep);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--green-meadow);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-forest);
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--green-deep);
+            color: var(--green-deep);
+        }
+
+        .btn-outline:hover {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: scale(1.02);
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО - БЕЛЫЙ ФОН */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            max-width: 600px;
+            width: 90%;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #b7e4c7;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            color: #2d6a4f;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #2d6a4f;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #2d3e2d;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #b7e4c7;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: #f5f9f2;
+            color: #2d3e2d;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #2d6a4f;
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+
+        textarea.form-control {
+            border-radius: 20px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Админ-кнопки на карточке */
+        .honor-admin-actions {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--green-light);
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        /* КАРТОЧКА - ГОРИЗОНТАЛЬНАЯ */
+        .honor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .honor-card {
+            background: var(--gradient-card);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--green-light);
+            display: flex;
+            flex-direction: row;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .honor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* ФОТО СЛЕВА - ФИКСИРОВАННАЯ ШИРИНА */
+        .honor-photo {
+            width: 220px;
+            min-width: 220px;
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--green-light), var(--cream-warm));
+            position: relative;
+        }
+
+        .honor-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .default-photo {
+            width: 100%;
+            height: 100%;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--green-forest);
+        }
+
+        /* КОНТЕНТ СПРАВА */
+        .honor-content {
+            flex: 1;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .honor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .honor-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--green-deep);
+        }
+
+        .honor-date {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+            background: var(--green-light);
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 0.3rem;
+        }
+
+        .honor-category {
+            background: var(--green-meadow);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        .honor-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .honor-section {
+            background: #f5f9f2;
+            padding: 1rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--green-meadow);
+        }
+
+        .honor-label {
+            font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .honor-text {
+            color: var(--text-soft);
+            line-height: 1.5;
+        }
+
+        .honor-footer {
+            padding-top: 1rem;
+            border-top: 2px solid var(--green-light);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .honor-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            background: var(--cream-warm);
+            border-radius: 40px;
+            border: 2px dashed var(--green-light);
+        }
+
+        .alert {
+            padding: 0.8rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            border-left: 4px solid #ef4444;
+        }
+
+        .footer {
+            background: var(--green-deep);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .honor-card {
+                flex-direction: column;
+            }
+            .honor-photo {
+                width: 100%;
+                min-width: unset;
+            }
+            .nav-links {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-link {
+                justify-content: center;
+            }
+            .honor-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Верхняя панель с кнопками -->
+    <div class="top-bar">
+        <button id="theme-light" class="theme-btn active">
+            <i class="fas fa-sun"></i> Светлая
+        </button>
+        <button id="theme-dark" class="theme-btn">
+            <i class="fas fa-moon"></i> Темная
+        </button>
+        <button id="visual-impairment-btn" class="access-btn">
+            <i class="fas fa-eye"></i> Версия для слабовидящих
+        </button>
+    </div>
+
+    <header class="header">
+        <h1>🏆 Доска почета</h1>
+        <p>Наши герои и их достижения</p>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-links">
+                <a href="/" class="nav-link">
+                    <i class="fas fa-home"></i> Главная
+                </a>
+                <a href="/news" class="nav-link">
+                    <i class="fas fa-newspaper"></i> Новости
+                </a>
+                <a href="/announcements" class="nav-link">
+                    <i class="fas fa-bullhorn"></i> Объявления
+                </a>
+                <a href="/events" class="nav-link">
+                    <i class="fas fa-calendar-alt"></i> События
+                </a>
+                <a href="/forum" class="nav-link">
+                    <i class="fas fa-comments"></i> Форум
+                </a>
+                <a href="/contacts" class="nav-link">
+                    <i class="fas fa-address-book"></i> Контакты
+                </a>
+                <a href="/historical" class="nav-link">
+                    <i class="fas fa-scroll"></i> История
+                </a>
+                <a href="/attractions" class="nav-link">
+                    <i class="fas fa-landmark"></i> Достопримечательности
+                </a>
+                <a href="/honor_board" class="nav-link active">
+                    <i class="fas fa-trophy"></i> Доска почета
+                </a>
+                <a href="/documents" class="nav-link"><i class="fas fa-file-alt"></i> Документы</a>
+                {% if is_logged_in and is_admin %}
+                </a>
+                {% endif %}
+                {% if is_logged_in %}
+                <a href="/logout" class="nav-link" style="background: #e74c3c; color: white;">
+                    <i class="fas fa-sign-out-alt"></i> Выйти ({{ username }})
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                        <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' }}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="page-header">
+            <h2 class="section-title">
+                <i class="fas fa-trophy"></i> Наши герои
+            </h2>
+            {% if is_admin %}
+            <button class="btn btn-primary" onclick="showAddHonorModal()">
+                <i class="fas fa-plus"></i> Добавить запись
+            </button>
+            {% endif %}
+        </div>
+
+        <div class="honor-list">
+            {% if honor_board %}
+                {% for person in honor_board %}
+                <div class="honor-card" data-honor-id="{{ person.ID_honor }}">
+                    <!-- ФОТО СЛЕВА -->
+                    <div class="honor-photo">
+                        {% if person.photo_path and person.photo_path|trim != '' %}
+                        <img src="{{ person.photo_path }}" alt="{{ person.Full_name }}">
+                        {% else %}
+                        <div class="default-photo">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- КОНТЕНТ СПРАВА -->
+                    <div class="honor-content">
+                        <div class="honor-header">
+                            <div>
+                                <div class="honor-name">{{ person.Full_name }}</div>
+                                <div class="honor-date">
+                                    <i class="fas fa-calendar-alt"></i> {{ person.Award_date }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="honor-details">
+                            {% if person.Achievements %}
+                            <div class="honor-section">
+                                <div class="honor-label"><i class="fas fa-star"></i> Достижения</div>
+                                <div class="honor-text">{{ person.Achievements }}</div>
+                            </div>
+                            {% endif %}
+
+                            {% if person.Biography %}
+                            <div class="honor-section">
+                                <div class="honor-label"><i class="fas fa-user"></i> Биография</div>
+                                <div class="honor-text">{{ person.Biography }}</div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="honor-footer">
+                            <div class="honor-stats">
+                                {% if person.Years_in_service %}
+                                <div class="stat-item"><i class="fas fa-clock"></i> Стаж: {{ person.Years_in_service }} лет</div>
+                                {% endif %}
+                                {% if person.Achievements_count %}
+                                <div class="stat-item"><i class="fas fa-medal"></i> {{ person.Achievements_count }} наград</div>
+                                {% endif %}
+                            </div>
+                            <div class="stat-item"><i class="fas fa-user-check"></i> Занесен: {{ person.Award_date }}</div>
+                        </div>
+
+                        <!-- Кнопки для администратора - ТОЛЬКО ДЛЯ АДМИНА -->
+                        {% if is_admin %}
+                        <div class="honor-admin-actions">
+                            <button class="btn btn-outline btn-sm" onclick="editHonor({{ person.ID_honor }})">
+                                <i class="fas fa-edit"></i> Редактировать
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteHonor({{ person.ID_honor }})">
+                                <i class="fas fa-trash"></i> Удалить
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-trophy"></i>
+                <h3>Доска почета пока пуста</h3>
+                <p>Информация о почетных гражданах готовится к публикации</p>
+                {% if is_admin %}
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="showAddHonorModal()">
+                    <i class="fas fa-plus"></i> Добавить первую запись
+                </button>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>🏆 Доска почета</h3>
+                    <p>Почетные граждане и их достижения</p>
+                </div>
+            </div>
+            <div class="copyright">© {{ year }} Портал села Чайка</div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для добавления/редактирования записи доски почета -->
+    <div id="honorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Добавление записи на доску почета</h3>
+                <span class="close-modal" onclick="closeHonorModal()">&times;</span>
+            </div>
+            <form id="honorForm">
+                <input type="hidden" id="honor_id">
+                <div class="form-group">
+                    <label>ФИО *</label>
+                    <input type="text" id="honor_full_name" class="form-control" required placeholder="Введите ФИО">
+                </div>
+                <div class="form-group">
+                    <label>Достижения *</label>
+                    <textarea id="honor_achievements" class="form-control" rows="3" required placeholder="Опишите достижения"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Дата награждения *</label>
+                    <input type="date" id="honor_award_date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Биография (необязательно)</label>
+                    <textarea id="honor_biography" class="form-control" rows="4" placeholder="Краткая биография"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Стаж (лет) (необязательно)</label>
+                    <input type="number" id="honor_years" class="form-control" placeholder="Например: 25">
+                </div>
+                <div class="form-group">
+                    <label>Количество наград (необязательно)</label>
+                    <input type="number" id="honor_awards_count" class="form-control" placeholder="Например: 5">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-outline" onclick="closeHonorModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==================== ТЕМА И СЛАБОВИДЯЩИЕ ====================
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-theme');
+                localStorage.setItem('theme', 'light');
+            }
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = theme === 'dark' ? 'theme-dark' : 'theme-light';
+            document.getElementById(activeBtn).classList.add('active');
+        }
+
+        function setVisualImpairment(enabled) {
+            if (enabled) {
+                document.body.classList.add('visual-impairment');
+                localStorage.setItem('visualImpairment', 'true');
+            } else {
+                document.body.classList.remove('visual-impairment');
+                localStorage.setItem('visualImpairment', 'false');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') setTheme('dark');
+        else setTheme('light');
+
+        const savedVI = localStorage.getItem('visualImpairment');
+        if (savedVI === 'true') {
+            document.body.classList.add('visual-impairment');
+            document.getElementById('visual-impairment-btn').classList.add('active');
+        }
+
+        document.getElementById('theme-light').addEventListener('click', () => setTheme('light'));
+        document.getElementById('theme-dark').addEventListener('click', () => setTheme('dark'));
+        document.getElementById('visual-impairment-btn').addEventListener('click', function() {
+            const isActive = document.body.classList.contains('visual-impairment');
+            setVisualImpairment(!isActive);
+            this.classList.toggle('active');
+        });
+
+        // ==================== АДМИН-ФУНКЦИИ ====================
+
+        function showAlert(message, type) {
+            const container = document.querySelector('.container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            container.insertBefore(alert, container.firstChild);
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        function closeHonorModal() {
+            document.getElementById('honorModal').classList.remove('show');
+        }
+
+        function showAddHonorModal() {
+            document.getElementById('modalTitle').textContent = '➕ Добавить запись на доску почета';
+            document.getElementById('honor_id').value = '';
+            document.getElementById('honor_full_name').value = '';
+            document.getElementById('honor_achievements').value = '';
+            document.getElementById('honor_award_date').value = '';
+            document.getElementById('honor_biography').value = '';
+            document.getElementById('honor_years').value = '';
+            document.getElementById('honor_awards_count').value = '';
+            document.getElementById('honorModal').classList.add('show');
+        }
+
+        async function editHonor(honorId) {
+            try {
+                const response = await fetch(`/api/honor_board/${honorId}`);
+                const honor = await response.json();
+
+                document.getElementById('modalTitle').textContent = '✏️ Редактировать запись';
+                document.getElementById('honor_id').value = honor.ID_honor;
+                document.getElementById('honor_full_name').value = honor.Full_name;
+                document.getElementById('honor_achievements').value = honor.Achievements;
+
+                // Форматируем дату для input date
+                let awardDate = honor.Award_date;
+                if (awardDate) {
+                    let parts = awardDate.match(/(\d{2})\.(\d{2})\.(\d{4})/);
+                    if (parts) {
+                        awardDate = `${parts[3]}-${parts[2]}-${parts[1]}`;
+                    }
+                }
+                document.getElementById('honor_award_date').value = awardDate;
+                document.getElementById('honor_biography').value = honor.Biography || '';
+                document.getElementById('honor_years').value = honor.Years_in_service || '';
+                document.getElementById('honor_awards_count').value = honor.Achievements_count || '';
+                document.getElementById('honorModal').classList.add('show');
+            } catch (error) {
+                showAlert('Ошибка загрузки данных', 'error');
+            }
+        }
+
+        async function deleteHonor(honorId) {
+            if (!confirm('Вы уверены, что хотите удалить эту запись с доски почета?')) return;
+
+            try {
+                const response = await fetch(`/api/honor_board/${honorId}`, { method: 'DELETE' });
+                if (response.ok) {
+                    showAlert('Запись удалена', 'success');
+                    setTimeout(() => location.reload(), 500);
+                } else {
+                    const data = await response.json();
+                    showAlert(data.error || 'Ошибка при удалении', 'error');
+                }
+            } catch (error) {
+                showAlert('Ошибка соединения с сервером', 'error');
+            }
+        }
+
+        document.getElementById('honorForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const honorId = document.getElementById('honor_id').value;
+            const honorData = {
+                Full_name: document.getElementById('honor_full_name').value,
+                Achievements: document.getElementById('honor_achievements').value,
+                Award_date: document.getElementById('honor_award_date').value,
+                Biography: document.getElementById('honor_biography').value,
+                Years_in_service: document.getElementById('honor_years').value ? parseInt(document.getElementById('honor_years').value) : null,
+                Achievements_count: document.getElementById('honor_awards_count').value ? parseInt(document.getElementById('honor_awards_count').value) : null
+            };
+
+            const url = honorId ? `/api/honor_board/${honorId}` : '/api/honor_board';
+            const method = honorId ? 'PUT' : 'POST';
+
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(honorData)
+                });
+
+                if (response.ok) {
+                    showAlert(honorId ? 'Запись обновлена' : 'Запись добавлена', 'success');
+                    closeHonorModal();
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    const data = await response.json();
+                    showAlert(data.error || 'Ошибка при сохранении', 'error');
+                }
+            } catch (error) {
+                showAlert('Ошибка соединения с сервером', 'error');
+            }
+        });
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('honorModal');
+            if (event.target === modal) {
+                closeHonorModal();
+            }
+        }
+    </script>
+</body>
+</html>

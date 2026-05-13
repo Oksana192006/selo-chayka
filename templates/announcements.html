@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Объявления - Портал села Чайка</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        :root {
+            --green-deep: #2d6a4f;
+            --green-forest: #40916c;
+            --green-meadow: #74c69d;
+            --green-light: #b7e4c7;
+            --brown-earth: #7b4b3a;
+            --brown-wood: #a57c5c;
+            --cream-warm: #fff9e6;
+            --cream-soft: #f8f0d5;
+            --text-dark: #2d3e2d;
+            --text-soft: #4a5b4a;
+            --bg-main: #f5f9f2;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 20px rgba(45, 106, 79, 0.1);
+            --gradient-header: linear-gradient(135deg, #2d6a4f 0%, #40916c 50%, #74c69d 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff 0%, #fff9e6 100%);
+            --border-color: #b7e4c7;
+        }
+
+        body.dark-theme {
+            --green-deep: #1e4a3a;
+            --green-forest: #2c6e4f;
+            --green-meadow: #4c8b6c;
+            --green-light: #2c5a44;
+            --text-dark: #e8f0e8;
+            --text-soft: #c0d0c0;
+            --bg-main: #1a2a1a;
+            --card-bg: #2a3a2a;
+            --cream-warm: #2a3a2a;
+            --cream-soft: #2a3a2a;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --gradient-header: linear-gradient(135deg, #1e4a3a 0%, #2c6e4f 100%);
+            --gradient-card: linear-gradient(145deg, #2a3a2a 0%, #1e2e1e 100%);
+            --border-color: #3a5a3a;
+        }
+
+        body.visual-impairment {
+            --green-deep: #000000;
+            --green-forest: #000000;
+            --green-meadow: #ffffff;
+            --green-light: #cccccc;
+            --text-dark: #000000;
+            --text-soft: #000000;
+            --bg-main: #ffffff;
+            --card-bg: #ffffff;
+            --cream-warm: #ffffff;
+            --cream-soft: #ffffff;
+            --gradient-header: #000000;
+            --gradient-card: #ffffff;
+            --border-color: #000000;
+            --shadow: none;
+            font-size: 18px;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+
+        body.visual-impairment .btn,
+        body.visual-impairment .nav-link {
+            font-size: 1rem;
+            padding: 0.8rem 1.5rem;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Montserrat', system-ui, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .top-bar {
+            background: var(--green-deep);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--green-meadow);
+        }
+
+        .access-btn, .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .access-btn:hover, .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.02);
+        }
+
+        .access-btn.active, .theme-btn.active {
+            background: var(--green-meadow);
+            color: var(--green-deep);
+        }
+
+        .header {
+            background: var(--gradient-header);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 40, 0, 0.3);
+        }
+
+        .nav {
+            background: var(--card-bg);
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--green-forest);
+        }
+
+        .nav-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: var(--green-light);
+            border-color: var(--green-meadow);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            min-height: 50vh;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--green-deep);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.5rem;
+            background: var(--green-deep);
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--green-forest);
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--green-deep);
+            color: var(--green-deep);
+        }
+
+        .btn-outline:hover {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger {
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        .btn-danger:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1rem 1.5rem;
+            background: var(--gradient-card);
+            border-radius: 60px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--green-deep);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .username {
+            font-weight: 600;
+            color: var(--green-deep);
+        }
+
+        .admin-badge {
+            background: var(--green-meadow);
+            color: var(--text-dark);
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        .user-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .auth-note {
+            background: var(--cream-warm);
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            color: var(--text-soft);
+            border: 1px dashed var(--green-meadow);
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border-left: 6px solid #10b981;
+            color: #065f46;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            border-left: 6px solid #ef4444;
+            color: #7f1d1d;
+        }
+
+        .form-modal {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--green-meadow);
+            display: none;
+        }
+
+        .form-modal.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            color: var(--green-deep);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--bg-main);
+            color: var(--text-dark);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .announcements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .announcement-card {
+            background: var(--gradient-card);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s;
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            padding: 1.2rem;
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .card-type {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-date {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+        }
+
+        .card-content {
+            color: var(--text-soft);
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .card-meta {
+            background: var(--bg-main);
+            padding: 1rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--green-meadow);
+        }
+
+        .card-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-soft);
+            font-size: 0.9rem;
+        }
+
+        .card-meta span:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-meta i {
+            color: var(--green-forest);
+            width: 20px;
+        }
+
+        .card-footer {
+            padding: 1rem;
+            border-top: 2px solid var(--border-color);
+            background: rgba(183, 228, 199, 0.2);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-soft);
+            grid-column: 1/-1;
+            background: var(--cream-warm);
+            border-radius: 40px;
+            border: 2px dashed var(--border-color);
+        }
+
+        .footer {
+            background: var(--green-deep);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .announcements-grid { grid-template-columns: 1fr; }
+            .user-actions { margin-left: 0; width: 100%; }
+            .nav-links { flex-direction: column; align-items: stretch; }
+            .nav-link { justify-content: center; }
+            .form-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <button id="theme-light" class="theme-btn active"><i class="fas fa-sun"></i> Светлая</button>
+        <button id="theme-dark" class="theme-btn"><i class="fas fa-moon"></i> Темная</button>
+        <button id="visual-impairment-btn" class="access-btn"><i class="fas fa-eye"></i> Версия для слабовидящих</button>
+    </div>
+
+    <header class="header">
+        <h1>📢 Объявления</h1>
+        <p>Публикуйте и просматривайте объявления</p>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-links">
+                <a href="/" class="nav-link"><i class="fas fa-home"></i> Главная</a>
+                <a href="/news" class="nav-link"><i class="fas fa-newspaper"></i> Новости</a>
+                <a href="/announcements" class="nav-link active"><i class="fas fa-bullhorn"></i> Объявления</a>
+                <a href="/events" class="nav-link"><i class="fas fa-calendar-alt"></i> События</a>
+                <a href="/forum" class="nav-link"><i class="fas fa-comments"></i> Форум</a>
+                <a href="/contacts" class="nav-link"><i class="fas fa-address-book"></i> Контакты</a>
+                <a href="/historical" class="nav-link"><i class="fas fa-scroll"></i> История</a>
+                <a href="/attractions" class="nav-link"><i class="fas fa-landmark"></i> Достопримечательности</a>
+                <a href="/honor_board" class="nav-link"><i class="fas fa-award"></i> Доска почета</a>
+                <a href="/documents" class="nav-link"><i class="fas fa-file-alt"></i> Документы</a>
+                {% if is_logged_in and is_admin %}
+                <a href="/admin/users" class="nav-link" style="background: #f59e0b; color: white;">
+                    <i class="fas fa-shield-alt"></i> Админ-панель
+                </a>
+                {% endif %}
+                {% if is_logged_in %}
+                <a href="/logout" class="nav-link" style="background: #e74c3c; color: white;">
+                    <i class="fas fa-sign-out-alt"></i> Выйти ({{ username }})
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                        <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' }}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="page-header">
+            <h2 class="section-title"><i class="fas fa-bullhorn"></i> Все объявления</h2>
+            {% if is_logged_in %}
+                <button id="showCreateFormBtn" class="btn" onclick="toggleCreateForm()">
+                    <i class="fas fa-plus"></i> Добавить объявление
+                </button>
+            {% endif %}
+        </div>
+
+        <!-- ФОРМА СОЗДАНИЯ ОБЪЯВЛЕНИЯ -->
+        <div id="createForm" class="form-modal">
+            <div class="form-title"><i class="fas fa-plus-circle"></i> Создать объявление</div>
+            <form method="POST" action="/announcements/create">
+                <div class="form-group">
+                    <label>Заголовок</label>
+                    <input type="text" name="title" class="form-control" required placeholder="Введите заголовок">
+                </div>
+                <div class="form-group">
+                    <label>Текст объявления</label>
+                    <textarea name="body" class="form-control" required placeholder="Введите текст"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Дата проведения (если есть)</label>
+                    <input type="date" name="event_date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Целевая аудитория</label>
+                    <select name="target_audience" class="form-control" required>
+                        <option value="all_residents">👥 Все жители</option>
+                        <option value="businesses">💼 Бизнес</option>
+                        <option value="parents">👨‍👩‍👧‍👦 Родители</option>
+                        <option value="students">📚 Учащиеся</option>
+                        <option value="pensioners">👴 Пенсионеры</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn"><i class="fas fa-check"></i> Опубликовать</button>
+                    <button type="button" class="btn btn-outline" onclick="toggleCreateForm()">Отмена</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ФОРМА РЕДАКТИРОВАНИЯ -->
+        <div id="editForm" class="form-modal">
+            <div class="form-title"><i class="fas fa-edit"></i> Редактировать объявление</div>
+            <form id="editFormElement" method="POST">
+                <input type="hidden" name="announcement_id" id="edit_id">
+                <div class="form-group">
+                    <label>Заголовок</label>
+                    <input type="text" name="title" id="edit_title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Текст объявления</label>
+                    <textarea name="body" id="edit_body" class="form-control" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Дата проведения</label>
+                    <input type="date" name="event_date" id="edit_event_date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Целевая аудитория</label>
+                    <select name="target_audience" id="edit_target_audience" class="form-control" required>
+                        <option value="all_residents">👥 Все жители</option>
+                        <option value="businesses">💼 Бизнес</option>
+                        <option value="parents">👨‍👩‍👧‍👦 Родители</option>
+                        <option value="students">📚 Учащиеся</option>
+                        <option value="pensioners">👴 Пенсионеры</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn"><i class="fas fa-save"></i> Сохранить</button>
+                    <button type="button" class="btn btn-outline" onclick="hideEditForm()">Отмена</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ИНФОРМАЦИЯ О ПОЛЬЗОВАТЕЛЕ -->
+        {% if is_logged_in %}
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div>
+                    <span class="username">{{ username }}</span>
+                    {% if is_admin %}<span class="admin-badge"><i class="fas fa-crown"></i> Администратор</span>{% endif %}
+                </div>
+                <div class="user-actions">
+                    <a href="/logout" class="btn btn-small btn-outline"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                </div>
+            </div>
+        {% else %}
+            <div class="auth-buttons">
+                <a href="/login" class="btn"><i class="fas fa-sign-in-alt"></i> Войти</a>
+                <a href="/register" class="btn btn-outline"><i class="fas fa-user-plus"></i> Регистрация</a>
+                <div class="auth-note"><i class="fas fa-info-circle"></i> Для добавления объявлений требуется авторизация</div>
+            </div>
+        {% endif %}
+
+        <!-- СПИСОК ОБЪЯВЛЕНИЙ -->
+        <div class="announcements-grid">
+            {% for announcement in announcements|sort(attribute='Publication_date', reverse=true) %}
+            <div class="announcement-card" id="card-{{ announcement.ID_announcement }}">
+                <div class="card-header">
+                    <div class="card-type">
+                        {% if announcement.Target_audience == 'all_residents' %}👥 Для всех
+                        {% elif announcement.Target_audience == 'businesses' %}💼 Бизнес
+                        {% elif announcement.Target_audience == 'parents' %}👨‍👩‍👧‍👦 Родители
+                        {% elif announcement.Target_audience == 'students' %}📚 Учащиеся
+                        {% else %}{{ announcement.Target_audience }}{% endif %}
+                    </div>
+                    <h3 class="card-title">{{ announcement.Title }}</h3>
+                    <div class="card-date">
+                        <i class="far fa-calendar"></i> {{ announcement.Publication_date }}
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-content">{{ announcement.Body }}</div>
+                    <div class="card-meta">
+                        {% if announcement.Event_date and announcement.Event_date != 'NULL' and announcement.Event_date != '' %}
+                        <span><i class="fas fa-calendar-day"></i> Дата проведения: {{ announcement.Event_date }}</span>
+                        {% endif %}
+                        <span><i class="fas fa-user"></i> Автор: {{ announcement.author }}</span>
+                        <span><i class="fas fa-users"></i> Аудитория:
+                            {% if announcement.Target_audience == 'all_residents' %}Все жители
+                            {% elif announcement.Target_audience == 'businesses' %}Бизнес
+                            {% elif announcement.Target_audience == 'parents' %}Родители
+                            {% elif announcement.Target_audience == 'students' %}Учащиеся
+                            {% else %}{{ announcement.Target_audience }}{% endif %}
+                        </span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    {% if is_admin or (is_logged_in and announcement.author_id == user_id) %}
+                        <button onclick="showEditForm({{ announcement.ID_announcement }}, '{{ announcement.Title|replace("'", "\\'") }}', '{{ announcement.Body|replace("'", "\\'")|replace("\n", "\\n") }}', '{{ announcement.Event_date if announcement.Event_date and announcement.Event_date != 'NULL' else '' }}', '{{ announcement.Target_audience }}')" class="btn btn-small btn-outline">
+                            <i class="fas fa-edit"></i> Редактировать
+                        </button>
+                        <form method="POST" action="/announcements/delete/{{ announcement.ID_announcement }}" style="display: inline;" onsubmit="return confirm('Вы уверены?');">
+                            <button type="submit" class="btn btn-small btn-outline btn-danger"><i class="fas fa-trash"></i> Удалить</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>Объявлений пока нет</h3>
+                <p>Будьте первым, кто добавит объявление</p>
+                {% if is_logged_in %}<a href="#" onclick="toggleCreateForm(); return false;" class="btn">➕ Создать объявление</a>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section"><h3>🌾 Село Чайка</h3><p>Информационный портал для жителей и гостей</p></div>
+            <div class="copyright">© {{ year }} Портал села Чайка</div>
+        </div>
+    </footer>
+
+    <script>
+        // ТЕМА И СЛАБОВИДЯЩИЕ
+        function setTheme(theme) {
+            if (theme === 'dark') { document.body.classList.add('dark-theme'); localStorage.setItem('theme', 'dark'); }
+            else { document.body.classList.remove('dark-theme'); localStorage.setItem('theme', 'light'); }
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(theme === 'dark' ? 'theme-dark' : 'theme-light').classList.add('active');
+        }
+        function setVisualImpairment(enabled) {
+            if (enabled) { document.body.classList.add('visual-impairment'); localStorage.setItem('visualImpairment', 'true'); }
+            else { document.body.classList.remove('visual-impairment'); localStorage.setItem('visualImpairment', 'false'); }
+        }
+        if (localStorage.getItem('theme') === 'dark') setTheme('dark'); else setTheme('light');
+        if (localStorage.getItem('visualImpairment') === 'true') { document.body.classList.add('visual-impairment'); document.getElementById('visual-impairment-btn').classList.add('active'); }
+        document.getElementById('theme-light').addEventListener('click', () => setTheme('light'));
+        document.getElementById('theme-dark').addEventListener('click', () => setTheme('dark'));
+        document.getElementById('visual-impairment-btn').addEventListener('click', function() {
+            const isActive = document.body.classList.contains('visual-impairment');
+            setVisualImpairment(!isActive);
+            this.classList.toggle('active');
+        });
+
+        // ФОРМА СОЗДАНИЯ
+        function toggleCreateForm() {
+            const form = document.getElementById('createForm');
+            form.classList.toggle('show');
+            if (form.classList.contains('show')) {
+                document.getElementById('showCreateFormBtn').innerHTML = '<i class="fas fa-minus"></i> Скрыть форму';
+            } else {
+                document.getElementById('showCreateFormBtn').innerHTML = '<i class="fas fa-plus"></i> Добавить объявление';
+            }
+        }
+
+        // ФОРМА РЕДАКТИРОВАНИЯ
+        function showEditForm(id, title, body, eventDate, targetAudience) {
+            document.getElementById('edit_id').value = id;
+            document.getElementById('edit_title').value = title;
+            document.getElementById('edit_body').value = body;
+            document.getElementById('edit_event_date').value = eventDate;
+            document.getElementById('edit_target_audience').value = targetAudience;
+            document.getElementById('editFormElement').action = '/announcements/edit/' + id;
+            document.getElementById('editForm').classList.add('show');
+            document.getElementById('editForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideEditForm() {
+            document.getElementById('editForm').classList.remove('show');
+        }
+    </script>
+</body>
+</html>

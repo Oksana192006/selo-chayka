@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Достопримечательности - Портал села Чайка</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 🌿 ПРИРОДНАЯ ЦВЕТОВАЯ ПАЛИТРА */
+        :root {
+            --green-deep: #2d6a4f;
+            --green-forest: #40916c;
+            --green-meadow: #74c69d;
+            --green-light: #b7e4c7;
+            --brown-earth: #7b4b3a;
+            --brown-wood: #a57c5c;
+            --cream-warm: #fff9e6;
+            --cream-soft: #f8f0d5;
+            --text-dark: #2d3e2d;
+            --text-soft: #4a5b4a;
+            --shadow: 0 4px 20px rgba(45, 106, 79, 0.1);
+            --gradient-header: linear-gradient(135deg, #2d6a4f 0%, #40916c 50%, #74c69d 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff 0%, #fff9e6 100%);
+        }
+
+        body.dark-theme {
+            --green-deep: #1e4a3a;
+            --green-forest: #2c6e4f;
+            --green-meadow: #4c8b6c;
+            --green-light: #2c5a44;
+            --text-dark: #e8f0e8;
+            --text-soft: #c0d0c0;
+            --bg-main: #1a2a1a;
+            --card-bg: #2a3a2a;
+            --cream-warm: #2a3a2a;
+            --cream-soft: #2a3a2a;
+            --gradient-header: linear-gradient(135deg, #1e4a3a 0%, #2c6e4f 100%);
+            --gradient-card: linear-gradient(145deg, #2a3a2a 0%, #1e2e1e 100%);
+            --border-color: #3a5a3a;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        body.visual-impairment {
+            --green-deep: #000000;
+            --green-forest: #000000;
+            --green-meadow: #ffffff;
+            --text-dark: #000000;
+            --text-soft: #000000;
+            --bg-main: #ffffff;
+            --card-bg: #ffffff;
+            --border-color: #000000;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        body.visual-impairment .btn,
+        body.visual-impairment .nav-link {
+            font-size: 1rem;
+            padding: 0.8rem 1.5rem;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Montserrat', system-ui, sans-serif;
+            background: #f5f9f2;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Верхняя панель с кнопками */
+        .top-bar {
+            background: var(--green-deep);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--green-meadow);
+        }
+
+        .access-btn, .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .access-btn:hover, .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.02);
+        }
+
+        .access-btn.active, .theme-btn.active {
+            background: var(--green-meadow);
+            color: var(--green-deep);
+        }
+
+        /* 🏡 ХЕДЕР */
+        .header {
+            background: var(--gradient-header);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path fill="white" d="M10,60 Q30,30 50,40 Q70,50 90,30 L90,100 L10,100 Z"/></svg>');
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 40, 0, 0.3);
+            position: relative;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            position: relative;
+        }
+
+        /* 🌳 НАВИГАЦИЯ */
+        .nav {
+            background: white;
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--green-forest);
+        }
+
+        .nav-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: var(--green-light);
+            border-color: var(--green-meadow);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: var(--green-deep);
+            color: white;
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
+        }
+
+        .nav-link i {
+            font-size: 1rem;
+        }
+
+        /* 🌾 ОСНОВНОЙ КОНТЕЙНЕР */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* 🏛️ ЗАГОЛОВОК СТРАНИЦЫ */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--green-deep);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--green-meadow);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-forest);
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--green-deep);
+            color: var(--green-deep);
+        }
+
+        .btn-outline:hover {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: scale(1.02);
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО - БЕЛЫЙ ФОН */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            max-width: 600px;
+            width: 90%;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #b7e4c7;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            color: #2d6a4f;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #2d6a4f;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #2d3e2d;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #b7e4c7;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: #f5f9f2;
+            color: #2d3e2d;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #2d6a4f;
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+
+        textarea.form-control {
+            border-radius: 20px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Админ-кнопки на карточке */
+        .attraction-admin-actions {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--green-light);
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        /* 📸 СЕТКА ДОСТОПРИМЕЧАТЕЛЬНОСТЕЙ */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .attraction-card {
+            background: var(--gradient-card);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--green-light);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(45, 106, 79, 0.15);
+        }
+
+        .attraction-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--green-meadow), var(--green-deep), var(--green-meadow));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .attraction-card:hover::before {
+            opacity: 1;
+        }
+
+        /* 🖼️ БЛОК С ФОТОГРАФИЕЙ */
+        .attraction-image {
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .attraction-image::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(to top, rgba(255, 249, 230, 0.8), transparent);
+            pointer-events: none;
+        }
+
+        .attraction-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .attraction-card:hover .attraction-image img {
+            transform: scale(1.08);
+        }
+
+        /* 🎨 ИКОНКА ПО УМОЛЧАНИЮ */
+        .default-icon {
+            height: 220px;
+            background: linear-gradient(135deg, var(--green-forest) 0%, var(--green-deep) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .default-icon::after {
+            content: "🏛️";
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        /* 📝 КОНТЕНТ КАРТОЧКИ */
+        .attraction-content {
+            padding: 1.5rem;
+        }
+
+        .attraction-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--green-deep);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .attraction-name::before {
+            content: "📍";
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+
+        .attraction-description {
+            color: var(--text-soft);
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .attraction-meta {
+            background: #f5f9f2;
+            padding: 1rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--green-meadow);
+            margin: 1.2rem 0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+
+        .meta-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .meta-item i {
+            color: var(--green-forest);
+            width: 20px;
+            font-size: 1rem;
+        }
+
+        .historical-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            color: var(--green-deep);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            background: var(--green-light);
+            border-radius: 40px;
+            transition: all 0.3s;
+        }
+
+        .historical-link:hover {
+            background: var(--green-meadow);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .historical-link i {
+            font-size: 0.9rem;
+        }
+
+        /* 🕊️ ПУСТОЕ СОСТОЯНИЕ */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+            color: var(--text-soft);
+            grid-column: 1/-1;
+            background: var(--cream-warm);
+            border-radius: 40px;
+            border: 2px dashed var(--green-light);
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            color: var(--green-meadow);
+        }
+
+        .empty-state h3 {
+            font-size: 2rem;
+            color: var(--green-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+
+        /* УВЕДОМЛЕНИЯ */
+        .alert {
+            padding: 0.8rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            border-left: 4px solid #ef4444;
+        }
+
+        /* 🦶 ФУТЕР */
+        .footer {
+            background: var(--green-deep);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: "🌾🌾🌾";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            font-size: 4rem;
+            opacity: 0.1;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--green-light);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .footer-link:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        /* 📱 АДАПТИВНОСТЬ */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .attractions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav-link {
+                justify-content: center;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .attraction-image,
+            .default-icon {
+                height: 200px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .attraction-image,
+            .default-icon {
+                height: 180px;
+            }
+
+            .default-icon {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Верхняя панель с кнопками -->
+    <div class="top-bar">
+        <button id="theme-light" class="theme-btn active">
+            <i class="fas fa-sun"></i> Светлая
+        </button>
+        <button id="theme-dark" class="theme-btn">
+            <i class="fas fa-moon"></i> Темная
+        </button>
+        <button id="visual-impairment-btn" class="access-btn">
+            <i class="fas fa-eye"></i> Версия для слабовидящих
+        </button>
+    </div>
+
+    <header class="header">
+        <h1>🏛️ Достопримечательности</h1>
+        <p>Исторические и культурные места нашего села</p>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-links">
+                <a href="/" class="nav-link">
+                    <i class="fas fa-home"></i> Главная
+                </a>
+                <a href="/news" class="nav-link">
+                    <i class="fas fa-newspaper"></i> Новости
+                </a>
+                <a href="/announcements" class="nav-link">
+                    <i class="fas fa-bullhorn"></i> Объявления
+                </a>
+                <a href="/events" class="nav-link">
+                    <i class="fas fa-calendar-alt"></i> События
+                </a>
+                <a href="/forum" class="nav-link">
+                    <i class="fas fa-comments"></i> Форум
+                </a>
+                <a href="/contacts" class="nav-link">
+                    <i class="fas fa-address-book"></i> Контакты
+                </a>
+                <a href="/historical" class="nav-link">
+                    <i class="fas fa-scroll"></i> История
+                </a>
+                <a href="/attractions" class="nav-link active">
+                    <i class="fas fa-landmark"></i> Достопримечательности
+                </a>
+                <a href="/honor_board" class="nav-link">
+                    <i class="fas fa-award"></i> Доска почета
+                </a>
+                <a href="/documents" class="nav-link"><i class="fas fa-file-alt"></i> Документы</a>
+                {% if is_logged_in and is_admin %}
+                </a>
+                {% endif %}
+                {% if is_logged_in %}
+                <a href="/logout" class="nav-link" style="background: #e74c3c; color: white;">
+                    <i class="fas fa-sign-out-alt"></i> Выйти ({{ username }})
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                        <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' }}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="page-header">
+            <h2 class="section-title">
+                <i class="fas fa-landmark"></i> Места, которые стоит посетить
+            </h2>
+            {% if is_admin %}
+            <button class="btn btn-primary" onclick="showAddAttractionModal()">
+                <i class="fas fa-plus"></i> Добавить достопримечательность
+            </button>
+            {% endif %}
+        </div>
+
+        <!-- Список достопримечательностей -->
+        <div class="attractions-grid">
+            {% if attractions %}
+                {% for attraction in attractions %}
+                <div class="attraction-card" data-attraction-id="{{ attraction.ID_attraction }}">
+                    <!-- БЛОК С ФОТОГРАФИЕЙ -->
+                    {% if attraction.photo_path is defined and attraction.photo_path and attraction.photo_path is not none and attraction.photo_path|trim != '' %}
+                    <div class="attraction-image">
+                        <img src="{{ attraction.photo_path }}"
+                             alt="{{ attraction.Name if attraction.Name is defined and attraction.Name else 'Достопримечательность' }}"
+                             onerror="this.style.display='none'; this.parentElement.classList.add('default-icon'); this.parentElement.innerHTML='<i class=\"fas fa-landmark\"></i>';">
+                    </div>
+                    {% else %}
+                    <div class="default-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    {% endif %}
+
+                    <div class="attraction-content">
+                        <div class="attraction-name">{{ attraction.Name }}</div>
+                        <div class="attraction-description">{{ attraction.Description }}</div>
+
+                        <div class="attraction-meta">
+                            {% if attraction.Location_address %}
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>{{ attraction.Location_address }}</span>
+                            </div>
+                            {% endif %}
+
+                            {% if attraction.historical_title %}
+                            <div class="meta-item">
+                                <i class="fas fa-history"></i>
+                                <span>Связано с: {{ attraction.historical_title }}</span>
+                            </div>
+                            {% endif %}
+
+                            {% if attraction.Event_date %}
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Дата события: {{ attraction.Event_date }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        {% if attraction.historical_title %}
+                        <a href="/historical" class="historical-link">
+                            <i class="fas fa-book-open"></i> Узнать историю
+                        </a>
+                        {% endif %}
+
+                        <!-- Кнопки для администратора - ТОЛЬКО ДЛЯ АДМИНА -->
+                        {% if is_admin %}
+                        <div class="attraction-admin-actions">
+                            <button class="btn btn-outline btn-sm" onclick="editAttraction({{ attraction.ID_attraction }})">
+                                <i class="fas fa-edit"></i> Редактировать
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteAttraction({{ attraction.ID_attraction }})">
+                                <i class="fas fa-trash"></i> Удалить
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-landmark"></i>
+                <h3>Достопримечательностей пока нет</h3>
+                <p>Информация о достопримечательностях готовится к публикации</p>
+                {% if is_admin %}
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="showAddAttractionModal()">
+                    <i class="fas fa-plus"></i> Добавить первую достопримечательность
+                </button>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>🏛️ Достопримечательности</h3>
+                    <p>Культурное и историческое наследие нашего села</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Разделы</h3>
+                    <div class="footer-links">
+                        <a href="/news" class="footer-link"><i class="fas fa-newspaper"></i> Новости</a>
+                        <a href="/announcements" class="footer-link"><i class="fas fa-bullhorn"></i> Объявления</a>
+                        <a href="/events" class="footer-link"><i class="fas fa-calendar-alt"></i> События</a>
+                        <a href="/historical" class="footer-link"><i class="fas fa-scroll"></i> История</a>
+                        <a href="/attractions" class="footer-link"><i class="fas fa-landmark"></i> Достопримечательности</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Типы объектов</h3>
+                    <div class="footer-links">
+                        <span><i class="fas fa-church"></i> Архитектурные памятники</span>
+                        <span><i class="fas fa-map-pin"></i> Исторические места</span>
+                        <span><i class="fas fa-theater-masks"></i> Культурные объекты</span>
+                        <span><i class="fas fa-tree"></i> Природные достопримечательности</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                © {{ year }} Портал села Чайка
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для добавления/редактирования достопримечательности -->
+    <div id="attractionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Добавление достопримечательности</h3>
+                <span class="close-modal" onclick="closeAttractionModal()">&times;</span>
+            </div>
+            <form id="attractionForm">
+                <input type="hidden" id="attraction_id">
+                <div class="form-group">
+                    <label>Название *</label>
+                    <input type="text" id="attraction_name" class="form-control" required placeholder="Введите название">
+                </div>
+                <div class="form-group">
+                    <label>Описание *</label>
+                    <textarea id="attraction_description" class="form-control" rows="4" required placeholder="Введите описание"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Адрес</label>
+                    <input type="text" id="attraction_address" class="form-control" placeholder="Например: ул. Центральная, 1">
+                </div>
+                <div class="form-group">
+                    <label>Связано с историческим событием (ID)</label>
+                    <input type="number" id="attraction_history_id" class="form-control" placeholder="ID из раздела История (оставьте пустым если не связано)">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-outline" onclick="closeAttractionModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==================== ТЕМА И СЛАБОВИДЯЩИЕ ====================
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-theme');
+                localStorage.setItem('theme', 'light');
+            }
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = theme === 'dark' ? 'theme-dark' : 'theme-light';
+            document.getElementById(activeBtn).classList.add('active');
+        }
+
+        function setVisualImpairment(enabled) {
+            if (enabled) {
+                document.body.classList.add('visual-impairment');
+                localStorage.setItem('visualImpairment', 'true');
+            } else {
+                document.body.classList.remove('visual-impairment');
+                localStorage.setItem('visualImpairment', 'false');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') setTheme('dark');
+        else setTheme('light');
+
+        const savedVI = localStorage.getItem('visualImpairment');
+        if (savedVI === 'true') {
+            document.body.classList.add('visual-impairment');
+            document.getElementById('visual-impairment-btn').classList.add('active');
+        }
+
+        document.getElementById('theme-light').addEventListener('click', () => setTheme('light'));
+        document.getElementById('theme-dark').addEventListener('click', () => setTheme('dark'));
+        document.getElementById('visual-impairment-btn').addEventListener('click', function() {
+            const isActive = document.body.classList.contains('visual-impairment');
+            setVisualImpairment(!isActive);
+            this.classList.toggle('active');
+        });
+
+        // ==================== АДМИН-ФУНКЦИИ ====================
+
+        function showAlert(message, type) {
+            const container = document.querySelector('.container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            container.insertBefore(alert, container.firstChild);
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        function closeAttractionModal() {
+            document.getElementById('attractionModal').classList.remove('show');
+        }
+
+        function showAddAttractionModal() {
+            document.getElementById('modalTitle').textContent = '➕ Добавить достопримечательность';
+            document.getElementById('attraction_id').value = '';
+            document.getElementById('attraction_name').value = '';
+            document.getElementById('attraction_description').value = '';
+            document.getElementById('attraction_address').value = '';
+            document.getElementById('attraction_history_id').value = '';
+            document.getElementById('attractionModal').classList.add('show');
+        }
+
+        async function editAttraction(attractionId) {
+            try {
+                const response = await fetch(`/api/attractions/${attractionId}`);
+                const attraction = await response.json();
+
+                document.getElementById('modalTitle').textContent = '✏️ Редактировать достопримечательность';
+                document.getElementById('attraction_id').value = attraction.ID_attraction;
+                document.getElementById('attraction_name').value = attraction.Name;
+                document.getElementById('attraction_description').value = attraction.Description;
+                document.getElementById('attraction_address').value = attraction.Location_address || '';
+                document.getElementById('attraction_history_id').value = attraction.FK_history || '';
+                document.getElementById('attractionModal').classList.add('show');
+            } catch (error) {
+                showAlert('Ошибка загрузки данных', 'error');
+            }
+        }
+
+        async function deleteAttraction(attractionId) {
+            if (!confirm('Вы уверены, что хотите удалить эту достопримечательность?')) return;
+
+            try {
+                const response = await fetch(`/api/attractions/${attractionId}`, { method: 'DELETE' });
+                if (response.ok) {
+                    showAlert('Достопримечательность удалена', 'success');
+                    setTimeout(() => location.reload(), 500);
+                } else {
+                    const data = await response.json();
+                    showAlert(data.error || 'Ошибка при удалении', 'error');
+                }
+            } catch (error) {
+                showAlert('Ошибка соединения с сервером', 'error');
+            }
+        }
+
+        document.getElementById('attractionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const attractionId = document.getElementById('attraction_id').value;
+            const historyId = document.getElementById('attraction_history_id').value;
+
+            const attractionData = {
+                Name: document.getElementById('attraction_name').value,
+                Description: document.getElementById('attraction_description').value,
+                Location_address: document.getElementById('attraction_address').value,
+                FK_history: historyId ? parseInt(historyId) : null
+            };
+
+            const url = attractionId ? `/api/attractions/${attractionId}` : '/api/attractions';
+            const method = attractionId ? 'PUT' : 'POST';
+
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(attractionData)
+                });
+
+                if (response.ok) {
+                    showAlert(attractionId ? 'Достопримечательность обновлена' : 'Достопримечательность добавлена', 'success');
+                    closeAttractionModal();
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    const data = await response.json();
+                    showAlert(data.error || 'Ошибка при сохранении', 'error');
+                }
+            } catch (error) {
+                showAlert('Ошибка соединения с сервером', 'error');
+            }
+        });
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('attractionModal');
+            if (event.target === modal) {
+                closeAttractionModal();
+            }
+        }
+    </script>
+</body>
+</html>

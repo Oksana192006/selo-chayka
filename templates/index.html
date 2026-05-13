@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Село Чайка — официальный портал</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        :root {
+            --green-deep: #2d6a4f;
+            --green-forest: #40916c;
+            --green-meadow: #74c69d;
+            --green-light: #b7e4c7;
+            --text-dark: #2d3e2d;
+            --text-soft: #4a5b4a;
+            --bg-main: #f5f9f2;
+            --card-bg: #ffffff;
+            --gradient-header: linear-gradient(135deg, #2d6a4f 0%, #40916c 50%, #74c69d 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff 0%, #fff9e6 100%);
+            --border-color: #b7e4c7;
+            --shadow: 0 4px 20px rgba(45, 106, 79, 0.1);
+        }
+
+        body.dark-theme {
+            --green-deep: #1e4a3a;
+            --green-forest: #2c6e4f;
+            --green-meadow: #4c8b6c;
+            --green-light: #2c5a44;
+            --text-dark: #e8f0e8;
+            --text-soft: #c0d0c0;
+            --bg-main: #1a2a1a;
+            --card-bg: #2a3a2a;
+            --gradient-header: linear-gradient(135deg, #1e4a3a 0%, #2c6e4f 100%);
+            --gradient-card: linear-gradient(145deg, #2a3a2a 0%, #1e2e1e 100%);
+            --border-color: #3a5a3a;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        body.visual-impairment {
+            --green-deep: #000000;
+            --green-forest: #000000;
+            --green-meadow: #ffffff;
+            --text-dark: #000000;
+            --text-soft: #000000;
+            --bg-main: #ffffff;
+            --card-bg: #ffffff;
+            --border-color: #000000;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        body.visual-impairment .btn,
+        body.visual-impairment .nav-link {
+            font-size: 1.1rem;
+            padding: 0.8rem 1.5rem;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Верхняя панель */
+        .top-bar {
+            background: var(--green-deep);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--green-meadow);
+        }
+
+        .access-btn, .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .access-btn:hover, .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .access-btn.active, .theme-btn.active {
+            background: var(--green-meadow);
+            color: var(--green-deep);
+        }
+
+        /* Шапка */
+        .header {
+            background: var(--gradient-header);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Навигация */
+        .nav {
+            background: var(--card-bg);
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--green-forest);
+        }
+
+        .nav-links {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            padding: 0 1rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        /* Контейнер с двумя колонками */
+        .main-container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .main-content {
+            flex: 3;
+            min-width: 300px;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        /* Блок приветствия с картинкой слева и текстом справа */
+        .welcome-section {
+            background: var(--gradient-card);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .welcome-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .welcome-image {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .welcome-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .welcome-text {
+            flex: 1.5;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--green-deep);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            background: var(--green-light);
+            color: var(--green-deep);
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Карточки новостей, событий, объявлений */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .content-card {
+            background: var(--gradient-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .card-header {
+            padding: 1rem;
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .list-item {
+            padding: 0.8rem;
+            background: var(--bg-main);
+            border-radius: 12px;
+            border-left: 4px solid var(--green-meadow);
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: var(--green-deep);
+        }
+
+        .item-meta {
+            font-size: 0.8rem;
+            color: var(--text-soft);
+            margin-top: 0.3rem;
+        }
+
+        .card-footer {
+            padding: 0.8rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Админ-кнопки на карточках */
+        .admin-card-buttons {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+            z-index: 10;
+        }
+
+        .admin-icon-btn {
+            background: rgba(0,0,0,0.6);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .admin-icon-btn:hover {
+            background: var(--green-deep);
+            transform: scale(1.1);
+        }
+
+        .admin-icon-btn.danger:hover {
+            background: #e74c3c;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            background: var(--green-deep);
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--green-deep);
+            color: var(--green-deep);
+        }
+
+        .btn-outline:hover {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 30px;
+            max-width: 500px;
+            width: 90%;
+            padding: 2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            color: var(--green-deep);
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            border-radius: 20px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .alert {
+            padding: 0.8rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            border-left: 4px solid #ef4444;
+        }
+
+        /* Погодный виджет в боковой панели */
+        .weather-card {
+            background: var(--gradient-card);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            position: sticky;
+            top: 20px;
+        }
+
+        .weather-header {
+            background: var(--green-deep);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .weather-header h3 {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .weather-header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        .weather-tabs {
+            display: flex;
+            gap: 0;
+            background: var(--card-bg);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .weather-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.8rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-soft);
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+        }
+
+        .weather-tab.active {
+            background: var(--green-meadow);
+            color: var(--green-deep);
+            border-bottom: 2px solid var(--green-deep);
+        }
+
+        .weather-content {
+            padding: 1.2rem;
+        }
+
+        .weather-current {
+            text-align: center;
+            padding: 0.5rem 0;
+        }
+
+        .weather-icon {
+            font-size: 3.5rem;
+            color: var(--green-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        .weather-temp {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--green-deep);
+        }
+
+        .weather-desc {
+            font-size: 1rem;
+            color: var(--text-soft);
+            margin-top: 0.3rem;
+        }
+
+        .weather-details {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .weather-detail {
+            text-align: center;
+        }
+
+        .weather-detail i {
+            font-size: 1.2rem;
+            color: var(--green-meadow);
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        .weather-detail .value {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .forecast-list {
+            margin-top: 1rem;
+        }
+
+        .forecast-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .forecast-item:last-child {
+            border-bottom: none;
+        }
+
+        .forecast-day {
+            font-weight: 600;
+            width: 80px;
+        }
+
+        .forecast-icon {
+            width: 30px;
+            text-align: center;
+        }
+
+        .forecast-temp {
+            font-weight: 600;
+        }
+
+        /* Карта */
+        .map-section {
+            background: var(--gradient-card);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+
+        .map-controls {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .map-btn {
+            padding: 0.4rem 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--green-meadow);
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        /* Футер с контактами */
+        .footer {
+            background: var(--green-deep);
+            color: white;
+            padding: 2.5rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--green-light);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-link, .footer-contact {
+            color: #e2e8f0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-link:hover {
+            color: var(--green-light);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .welcome-flex {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Верхняя панель -->
+    <div class="top-bar">
+        <button id="theme-light" class="theme-btn active"><i class="fas fa-sun"></i> Светлая</button>
+        <button id="theme-dark" class="theme-btn"><i class="fas fa-moon"></i> Темная</button>
+        <button id="visual-impairment-btn" class="access-btn"><i class="fas fa-eye"></i> Версия для слабовидящих</button>
+    </div>
+
+    <!-- Шапка -->
+    <header class="header">
+        <h1>🌿 Село Чайка</h1>
+        <p>Уютный уголок Пермского края</p>
+    </header>
+
+    <!-- Навигация -->
+    <nav class="nav">
+        <div class="nav-links">
+            <a href="/" class="nav-link active"><i class="fas fa-home"></i> Главная</a>
+            <a href="/news" class="nav-link"><i class="fas fa-newspaper"></i> Новости</a>
+            <a href="/announcements" class="nav-link"><i class="fas fa-bullhorn"></i> Объявления</a>
+            <a href="/events" class="nav-link"><i class="fas fa-calendar-alt"></i> События</a>
+            <a href="/forum" class="nav-link"><i class="fas fa-comments"></i> Форум</a>
+            <a href="/contacts" class="nav-link"><i class="fas fa-address-book"></i> Контакты</a>
+            <a href="/historical" class="nav-link"><i class="fas fa-scroll"></i> История</a>
+            <a href="/attractions" class="nav-link"><i class="fas fa-landmark"></i> Достопримечательности</a>
+            <a href="/honor_board" class="nav-link"><i class="fas fa-award"></i> Доска почета</a>
+            <a href="/documents" class="nav-link"><i class="fas fa-file-alt"></i> Документы</a>
+            {% if is_logged_in and is_admin %}
+            <a href="/admin/users" class="nav-link" style="background: #f59e0b; color: white;">
+            <i class="fas fa-users-cog"></i> Управление пользователями
+            </a>
+            {% endif %}
+            {% if is_logged_in %}
+            <a href="/logout" class="nav-link" style="background: #e74c3c; color: white;">
+                <i class="fas fa-sign-out-alt"></i> Выйти
+            </a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="main-container">
+        <!-- Левая колонка -->
+        <div class="main-content">
+            <!-- Блок приветствия с картинкой и текстом -->
+            <section class="welcome-section">
+                <div class="welcome-flex">
+                    <div class="welcome-image">
+                        <img src="/static/images/TY-VqXpiM9Q.jpg" alt="Село Чайка">
+                    </div>
+                    <div class="welcome-text">
+                        <h2 class="section-title"><i class="fas fa-star"></i> Добро пожаловать в Чайку!</h2>
+                        <p>Портал для жителей и гостей нашего села. Здесь вы найдёте свежие новости, важные объявления и информацию о предстоящих событиях. Вместе мы делаем наше село лучше!</p>
+                        <div style="margin-top: 1rem;">
+                            <span class="badge">👥 900+ жителей</span>
+                            <span class="badge">🏡 уютное село</span>
+                            <span class="badge">🌾 350+ лет истории</span>
+                        </div>
+                        {% if is_logged_in %}
+                        <div style="margin-top: 1rem; padding: 0.5rem 1rem; background: var(--green-light); border-radius: 40px; display: inline-block;">
+                            <i class="fas fa-user-check"></i> Вы вошли как: <strong>{{ username }}</strong>
+                            {% if is_admin %}<span style="background: #f59e0b; padding: 0.2rem 0.5rem; border-radius: 20px; margin-left: 0.5rem;">Администратор</span>{% endif %}
+                        </div>
+                        {% else %}
+                        <div style="margin-top: 1rem;">
+                            <a href="/login" class="btn btn-sm"><i class="fas fa-sign-in-alt"></i> Войти</a>
+                            <a href="/register" class="btn btn-sm btn-outline"><i class="fas fa-user-plus"></i> Регистрация</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </section>
+
+            <!-- Карточки с данными из БД -->
+            <div class="content-grid">
+                <!-- Новости -->
+                <div class="content-card">
+                    {% if is_admin %}
+                    <div class="admin-card-buttons">
+                        <button class="admin-icon-btn" onclick="showAddNewsModal()" title="Добавить новость">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    {% endif %}
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-newspaper"></i> Новости</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="item-list">
+                            {% if news %}
+                                {% for item in news[:3] %}
+                                <div class="list-item" id="news-item-{{ item.ID_news }}">
+                                    <div class="item-title">{{ item.Title }}</div>
+                                    <div class="item-meta"><span><i class="far fa-calendar"></i> {{ item.Publication_date }}</span></div>
+                                    {% if is_admin %}
+                                    <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-sm btn-outline" onclick="editNewsItem({{ item.ID_news }})" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteNewsItem({{ item.ID_news }})" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="list-item">Новостей пока нет</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="/news" class="btn btn-outline"><i class="fas fa-arrow-right"></i> Все новости</a>
+                    </div>
+                </div>
+
+                <!-- События -->
+                <div class="content-card">
+                    {% if is_admin %}
+                    <div class="admin-card-buttons">
+                        <button class="admin-icon-btn" onclick="showAddEventModal()" title="Добавить событие">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    {% endif %}
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-calendar-alt"></i> События</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="item-list">
+                            {% if events %}
+                                {% for item in events[:3] %}
+                                <div class="list-item" id="event-item-{{ item.ID_event }}">
+                                    <div class="item-title">{{ item.Title }}</div>
+                                    <div class="item-meta">
+                                        <span><i class="far fa-clock"></i> {{ item.Event_datetime }}</span>
+                                        <span><i class="fas fa-map-pin"></i> {{ item.Event_location }}</span>
+                                    </div>
+                                    {% if is_admin %}
+                                    <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-sm btn-outline" onclick="editEventItem({{ item.ID_event }})" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteEventItem({{ item.ID_event }})" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="list-item">Предстоящих событий пока нет</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="/events" class="btn btn-outline"><i class="fas fa-arrow-right"></i> Все события</a>
+                    </div>
+                </div>
+
+                <!-- Объявления -->
+                <div class="content-card">
+                    {% if is_admin %}
+                    <div class="admin-card-buttons">
+                        <button class="admin-icon-btn" onclick="showAddAnnouncementModal()" title="Добавить объявление">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    {% endif %}
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-bullhorn"></i> Объявления</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="item-list">
+                            {% if announcements %}
+                                {% for item in announcements[:3] %}
+                                <div class="list-item" id="announcement-item-{{ item.ID_announcement }}">
+                                    <div class="item-title">{{ item.Title }}</div>
+                                    <div class="item-meta">
+                                        <span><i class="far fa-calendar-alt"></i> {{ item.Event_date }}</span>
+                                        <span>
+                                            {% if item.Target_audience == 'all_residents' %}
+                                                👥 Для всех
+                                            {% else %}
+                                                👤 {{ item.Target_audience }}
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    {% if is_admin %}
+                                    <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
+                                        <button class="btn btn-sm btn-outline" onclick="editAnnouncementItem({{ item.ID_announcement }})" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteAnnouncementItem({{ item.ID_announcement }})" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="list-item">Актуальных объявлений пока нет</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        {% if is_logged_in %}
+                            <a href="/announcements/create" class="btn"><i class="fas fa-plus"></i> Добавить объявление</a>
+                        {% else %}
+                            <a href="/login" class="btn"><i class="fas fa-sign-in-alt"></i> Войти для добавления</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карта -->
+            <div class="map-section">
+                <h2 style="color: var(--green-deep); margin-bottom: 1rem;"><i class="fas fa-map-marked-alt"></i> Карта села Чайка</h2>
+                <div id="dgis-map" class="map-container"></div>
+                <div class="map-controls">
+                    <button class="map-btn" onclick="centerMap()"><i class="fas fa-crosshairs"></i> Центр села</button>
+                    <button class="map-btn" onclick="zoomIn()"><i class="fas fa-search-plus"></i> Приблизить</button>
+                    <button class="map-btn" onclick="zoomOut()"><i class="fas fa-search-minus"></i> Отдалить</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правая колонка: ПОГОДА -->
+        <div class="sidebar">
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h3><i class="fas fa-cloud-sun"></i> Погода в Чайке</h3>
+                    <p>56.908°N, 56.723°E</p>
+                </div>
+                <div class="weather-tabs">
+                    <button class="weather-tab active" data-day="0">Сегодня</button>
+                    <button class="weather-tab" data-day="1">Завтра</button>
+                </div>
+                <div class="weather-content" id="weather-content">
+                    <div class="weather-current">
+                        <div class="weather-icon"><i class="fas fa-cloud-sun"></i></div>
+                        <div class="weather-temp" id="weather-temp">--°C</div>
+                        <div class="weather-desc" id="weather-desc">Загрузка...</div>
+                    </div>
+                    <div class="weather-details" id="weather-details">
+                        <div class="weather-detail"><i class="fas fa-tint"></i><span class="value" id="weather-humidity">--</span><span>%</span></div>
+                        <div class="weather-detail"><i class="fas fa-wind"></i><span class="value" id="weather-wind">--</span><span> м/с</span></div>
+                    </div>
+                    <div class="forecast-list" id="forecast-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер с контактами -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>🌾 Село Чайка</h3>
+                    <p>Информационный портал для жителей и гостей</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <div class="footer-links">
+                        <a href="/news" class="footer-link"><i class="fas fa-newspaper"></i> Новости</a>
+                        <a href="/events" class="footer-link"><i class="fas fa-calendar-alt"></i> События</a>
+                        <a href="/forum" class="footer-link"><i class="fas fa-comments"></i> Форум</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <div class="footer-links">
+                        <span class="footer-contact"><i class="fas fa-envelope"></i> infochaika@mail.ru</span>
+                        <span class="footer-contact"><i class="fas fa-phone"></i> +7 (34259) 3-41-37</span>
+                        <span class="footer-contact"><i class="fas fa-map-marker-alt"></i> Пермский край, Уинский округ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © {{ year }} Портал села Чайка
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для добавления/редактирования -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Добавление</h3>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="https://maps.api.2gis.ru/2.0/loader.js?pkg=full&skin=light"></script>
+    <script>
+        // ==================== КАРТА ====================
+        let map;
+        const VILLAGE_COORDS = [56.908394, 56.723337];
+
+        DG.then(function() {
+            map = DG.map('dgis-map', {
+                center: VILLAGE_COORDS,
+                zoom: 16,
+                controls: ['zoomControl']
+            });
+            DG.marker(VILLAGE_COORDS).addTo(map).bindPopup('<strong>🏡 Село Чайка</strong><br>Пермский край, Уинский округ').openPopup();
+        });
+
+        function centerMap() { map.setView(VILLAGE_COORDS, 16); }
+        function zoomIn() { map.setZoom(map.getZoom() + 1); }
+        function zoomOut() { map.setZoom(map.getZoom() - 1); }
+
+        // ==================== ПОГОДА ====================
+        const lat = 56.908394;
+        const lon = 56.723337;
+        let weatherData = null;
+        let currentDay = 0;
+
+        async function fetchWeather() {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,windspeed_10m_max&timezone=auto&forecast_days=3`;
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                weatherData = data;
+                updateWeatherDisplay();
+            } catch (error) {
+                console.error('Ошибка загрузки погоды:', error);
+                document.getElementById('weather-temp').innerHTML = '--°C';
+                document.getElementById('weather-desc').innerHTML = 'Погода временно недоступна';
+            }
+        }
+
+        function getWeatherIcon(code) {
+            if (code === 0) return { icon: 'fa-sun', text: 'Ясно' };
+            if (code === 1 || code === 2) return { icon: 'fa-cloud-sun', text: 'Малооблачно' };
+            if (code === 3) return { icon: 'fa-cloud', text: 'Облачно' };
+            if (code >= 51 && code <= 67) return { icon: 'fa-cloud-rain', text: 'Дождь' };
+            if (code >= 71 && code <= 77) return { icon: 'fa-snowflake', text: 'Снег' };
+            if (code >= 80 && code <= 82) return { icon: 'fa-cloud-showers-heavy', text: 'Ливень' };
+            if (code >= 95 && code <= 99) return { icon: 'fa-bolt', text: 'Гроза' };
+            return { icon: 'fa-cloud', text: 'Облачно' };
+        }
+
+        function updateWeatherDisplay() {
+            if (!weatherData) return;
+
+            if (currentDay === 0 && weatherData.current_weather) {
+                const temp = Math.round(weatherData.current_weather.temperature);
+                const weatherCode = weatherData.current_weather.weathercode;
+                const weather = getWeatherIcon(weatherCode);
+
+                document.getElementById('weather-temp').innerHTML = `${temp}°C`;
+                document.getElementById('weather-desc').innerHTML = weather.text;
+                document.querySelector('#weather-content .weather-icon i').className = `fas ${weather.icon}`;
+
+                if (weatherData.daily) {
+                    const humidity = weatherData.daily.precipitation_probability_max?.[0] || '--';
+                    const wind = weatherData.daily.windspeed_10m_max?.[0] || '--';
+                    document.getElementById('weather-humidity').innerHTML = humidity;
+                    document.getElementById('weather-wind').innerHTML = wind;
+                }
+
+                if (weatherData.daily) {
+                    const forecastHtml = [];
+                    for (let i = 1; i <= 2; i++) {
+                        const dayDate = new Date(weatherData.daily.time[i]);
+                        const dayName = i === 1 ? 'Завтра' : dayDate.toLocaleDateString('ru-RU', { weekday: 'short' });
+                        const maxTemp = Math.round(weatherData.daily.temperature_2m_max[i]);
+                        const minTemp = Math.round(weatherData.daily.temperature_2m_min[i]);
+                        const weather = getWeatherIcon(weatherData.daily.weathercode[i]);
+                        forecastHtml.push(`
+                            <div class="forecast-item">
+                                <span class="forecast-day">${dayName}</span>
+                                <span class="forecast-icon"><i class="fas ${weather.icon}"></i></span>
+                                <span class="forecast-temp">${minTemp}°...${maxTemp}°</span>
+                            </div>
+                        `);
+                    }
+                    document.getElementById('forecast-list').innerHTML = forecastHtml.join('');
+                }
+            } else if (currentDay === 1 && weatherData.daily) {
+                const dayData = weatherData.daily;
+                const maxTemp = Math.round(dayData.temperature_2m_max[1]);
+                const minTemp = Math.round(dayData.temperature_2m_min[1]);
+                const weather = getWeatherIcon(dayData.weathercode[1]);
+                const humidity = dayData.precipitation_probability_max?.[1] || '--';
+                const wind = dayData.windspeed_10m_max?.[1] || '--';
+
+                document.getElementById('weather-temp').innerHTML = `${minTemp}°...${maxTemp}°`;
+                document.getElementById('weather-desc').innerHTML = weather.text;
+                document.querySelector('#weather-content .weather-icon i').className = `fas ${weather.icon}`;
+                document.getElementById('weather-humidity').innerHTML = humidity;
+                document.getElementById('weather-wind').innerHTML = wind;
+
+                const afterDate = new Date(dayData.time[2]);
+                const afterDayName = afterDate.toLocaleDateString('ru-RU', { weekday: 'short' });
+                const afterMax = Math.round(dayData.temperature_2m_max[2]);
+                const afterMin = Math.round(dayData.temperature_2m_min[2]);
+                const afterWeather = getWeatherIcon(dayData.weathercode[2]);
+                document.getElementById('forecast-list').innerHTML = `
+                    <div class="forecast-item">
+                        <span class="forecast-day">${afterDayName}</span>
+                        <span class="forecast-icon"><i class="fas ${afterWeather.icon}"></i></span>
+                        <span class="forecast-temp">${afterMin}°...${afterMax}°</span>
+                    </div>
+                `;
+            }
+        }
+
+        document.querySelectorAll('.weather-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.weather-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                currentDay = parseInt(this.dataset.day);
+                updateWeatherDisplay();
+            });
+        });
+
+        // ==================== ТЕМЫ ====================
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-theme');
+                localStorage.setItem('theme', 'light');
+            }
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(theme === 'dark' ? 'theme-dark' : 'theme-light').classList.add('active');
+        }
+
+        function setVisualImpairment(enabled) {
+            if (enabled) {
+                document.body.classList.add('visual-impairment');
+                localStorage.setItem('visualImpairment', 'true');
+            } else {
+                document.body.classList.remove('visual-impairment');
+                localStorage.setItem('visualImpairment', 'false');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') setTheme('dark');
+        else setTheme('light');
+
+        const savedVI = localStorage.getItem('visualImpairment');
+        if (savedVI === 'true') {
+            document.body.classList.add('visual-impairment');
+            document.getElementById('visual-impairment-btn').classList.add('active');
+        }
+
+        document.getElementById('theme-light').addEventListener('click', () => setTheme('light'));
+        document.getElementById('theme-dark').addEventListener('click', () => setTheme('dark'));
+        document.getElementById('visual-impairment-btn').addEventListener('click', function() {
+            const isActive = document.body.classList.contains('visual-impairment');
+            setVisualImpairment(!isActive);
+            this.classList.toggle('active');
+        });
+
+        // ==================== АДМИН-ФУНКЦИИ ====================
+
+        function showAlert(message, type) {
+            const container = document.querySelector('.main-content');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            container.insertBefore(alert, container.firstChild);
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        function closeModal() {
+            document.getElementById('adminModal').classList.remove('show');
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ===== НОВОСТИ =====
+        function showAddNewsModal() {
+            document.getElementById('modalTitle').textContent = '➕ Добавить новость';
+            document.getElementById('modalBody').innerHTML = `
+                <form id="addNewsForm">
+                    <div class="form-group">
+                        <label>Заголовок *</label>
+                        <input type="text" id="news_title" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Текст *</label>
+                        <textarea id="news_body" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Тип</label>
+                        <select id="news_type" class="form-control">
+                            <option value="regular">📰 Обычное</option>
+                            <option value="emergency">🚨 Срочное</option>
+                            <option value="holiday">🎉 Праздничное</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Место</label>
+                        <input type="text" id="event_location" class="form-control" placeholder="Например: Дом культуры">
+                    </div>
+                    <div class="form-group">
+                        <label>Источник</label>
+                        <input type="text" id="information_source" class="form-control" placeholder="Например: Администрация">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Сохранить</button>
+                        <button type="button" class="btn btn-outline" onclick="closeModal()">Отмена</button>
+                    </div>
+                </form>
+            `;
+            document.getElementById('adminModal').classList.add('show');
+
+            document.getElementById('addNewsForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const title = document.getElementById('news_title').value;
+                const body = document.getElementById('news_body').value;
+                const newsType = document.getElementById('news_type').value;
+                const eventLocation = document.getElementById('event_location').value;
+                const infoSource = document.getElementById('information_source').value;
+
+                try {
+                    const contentRes = await fetch('/api/content', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ title, body, content_type: 'news' })
+                    });
+                    const contentResult = await contentRes.json();
+
+                    if (contentRes.ok && contentResult.content_id) {
+                        const newsRes = await fetch('/api/news', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                news_type: newsType,
+                                event_location: eventLocation,
+                                information_source: infoSource,
+                                FK_content: contentResult.content_id
+                            })
+                        });
+                        if (newsRes.ok) {
+                            showAlert('Новость добавлена!', 'success');
+                            closeModal();
+                            setTimeout(() => location.reload(), 1000);
+                        } else {
+                            showAlert('Ошибка создания новости', 'error');
+                        }
+                    }
+                } catch (error) {
+                    showAlert('Ошибка: ' + error, 'error');
+                }
+            });
+        }
+
+        async function editNewsItem(newsId) {
+            try {
+                const res = await fetch(`/api/news/${newsId}`);
+                const news = await res.json();
+
+                document.getElementById('modalTitle').textContent = '✏️ Редактировать новость';
+                document.getElementById('modalBody').innerHTML = `
+                    <form id="editNewsForm">
+                        <input type="hidden" id="edit_news_id" value="${news.ID_news}">
+                        <div class="form-group">
+                            <label>Заголовок *</label>
+                            <input type="text" id="edit_title" class="form-control" value="${escapeHtml(news.Title)}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Текст *</label>
+                            <textarea id="edit_body" class="form-control" rows="4" required>${escapeHtml(news.Body)}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Тип</label>
+                            <select id="edit_type" class="form-control">
+                                <option value="regular" ${news.News_type === 'regular' ? 'selected' : ''}>📰 Обычное</option>
+                                <option value="emergency" ${news.News_type === 'emergency' ? 'selected' : ''}>🚨 Срочное</option>
+                                <option value="holiday" ${news.News_type === 'holiday' ? 'selected' : ''}>🎉 Праздничное</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Место</label>
+                            <input type="text" id="edit_location" class="form-control" value="${escapeHtml(news.Event_location || '')}">
+                        </div>
+                        <div class="form-group">
+                            <label>Источник</label>
+                            <input type="text" id="edit_source" class="form-control" value="${escapeHtml(news.Information_source || '')}">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn">Сохранить</button>
+                            <button type="button" class="btn btn-outline" onclick="closeModal()">Отмена</button>
+                        </div>
+                    </form>
+                `;
+                document.getElementById('adminModal').classList.add('show');
+
+                document.getElementById('editNewsForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const id = document.getElementById('edit_news_id').value;
+                    const data = {
+                        title: document.getElementById('edit_title').value,
+                        body: document.getElementById('edit_body').value,
+                        news_type: document.getElementById('edit_type').value,
+                        event_location: document.getElementById('edit_location').value,
+                        information_source: document.getElementById('edit_source').value
+                    };
+                    const response = await fetch(`/api/news/${id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    if (response.ok) {
+                        showAlert('Новость обновлена!', 'success');
+                        closeModal();
+                        setTimeout(() => location.reload(), 1000);
+                    } else {
+                        showAlert('Ошибка обновления', 'error');
+                    }
+                });
+            } catch (error) {
+                showAlert('Ошибка загрузки данных', 'error');
+            }
+        }
+
+        async function deleteNewsItem(newsId) {
+            if (!confirm('Удалить эту новость?')) return;
+            const response = await fetch(`/api/news/${newsId}`, { method: 'DELETE' });
+            if (response.ok) {
+                showAlert('Новость удалена', 'success');
+                setTimeout(() => location.reload(), 500);
+            } else {
+                showAlert('Ошибка удаления', 'error');
+            }
+        }
+
+        // ===== СОБЫТИЯ =====
+        function showAddEventModal() {
+            document.getElementById('modalTitle').textContent = '➕ Добавить событие';
+            document.getElementById('modalBody').innerHTML = `
+                <form id="addEventForm">
+                    <div class="form-group">
+                        <label>Заголовок *</label>
+                        <input type="text" id="event_title" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Описание *</label>
+                        <textarea id="event_body" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Дата и время *</label>
+                        <input type="datetime-local" id="event_datetime" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Место проведения</label>
+                        <input type="text" id="event_location" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Организатор</label>
+                        <input type="text" id="event_organizer" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Контактное лицо</label>
+                        <input type="text" id="event_contact" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Стоимость (руб)</label>
+                        <input type="number" id="event_cost" class="form-control" value="0">
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="event_registration">
+                        <label>Требуется регистрация</label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Сохранить</button>
+                        <button type="button" class="btn btn-outline" onclick="closeModal()">Отмена</button>
+                    </div>
+                </form>
+            `;
+            document.getElementById('adminModal').classList.add('show');
+
+            document.getElementById('addEventForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const title = document.getElementById('event_title').value;
+                const body = document.getElementById('event_body').value;
+                const datetime = document.getElementById('event_datetime').value;
+                const location = document.getElementById('event_location').value;
+                const organizer = document.getElementById('event_organizer').value;
+                const contact = document.getElementById('event_contact').value;
+                const cost = parseFloat(document.getElementById('event_cost').value) || 0;
+                const registration = document.getElementById('event_registration').checked ? 1 : 0;
+
+                try {
+                    const contentRes = await fetch('/api/content', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ title, body, content_type: 'event' })
+                    });
+                    const contentResult = await contentRes.json();
+
+                    if (contentRes.ok && contentResult.content_id) {
+                        const eventRes = await fetch('/api/events', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                event_datetime: datetime,
+                                event_location: location,
+                                organizer: organizer,
+                                registration_required: registration,
+                                contact_person: contact,
+                                participation_cost: cost,
+                                FK_content: contentResult.content_id
+                            })
+                        });
+                        if (eventRes.ok) {
+                            showAlert('Событие добавлено!', 'success');
+                            closeModal();
+                            setTimeout(() => location.reload(), 1000);
+                        } else {
+                            showAlert('Ошибка создания события', 'error');
+                        }
+                    }
+                } catch (error) {
+                    showAlert('Ошибка: ' + error, 'error');
+                }
+            });
+        }
+
+        async function editEventItem(eventId) {
+            try {
+                const res = await fetch(`/api/events/${eventId}`);
+                const event = await res.json();
+
+                let datetime = '';
+                if (event.Event_datetime) {
+                    let parts = event.Event_datetime.match(/(\d{2})\.(\d{2})\.(\d{4})\s(\d{2}):(\d{2})/);
+                    if (parts) {
+                        datetime = `${parts[3]}-${parts[2]}-${parts[1]}T${parts[4]}:${parts[5]}`;
+                    }
+                }
+
+                document.getElementById('modalTitle').textContent = '✏️ Редактировать событие';
+                document.getElementById('modalBody').innerHTML = `
+                    <form id="editEventForm">
+                        <input type="hidden" id="edit_event_id" value="${event.ID_event}">
+                        <div class="form-group">
+                            <label>Заголовок *</label>
+                            <input type="text" id="edit_title" class="form-control" value="${escapeHtml(event.Title)}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание *</label>
+                            <textarea id="edit_body" class="form-control" rows="4" required>${escapeHtml(event.Body)}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Дата и время *</label>
+                            <input type="datetime-local" id="edit_datetime" class="form-control" value="${datetime}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Место проведения</label>
+                            <input type="text" id="edit_location" class="form-control" value="${escapeHtml(event.Event_location || '')}">
+                        </div>
+                        <div class="form-group">
+                            <label>Организатор</label>
+                            <input type="text" id="edit_organizer" class="form-control" value="${escapeHtml(event.Organizer || '')}">
+                        </div>
+                        <div class="form-group">
+                            <label>Контактное лицо</label>
+                            <input type="text" id="edit_contact" class="form-control" value="${escapeHtml(event.Contact_person || '')}">
+                        </div>
+                        <div class="form-group">
+                            <label>Стоимость (руб)</label>
+                            <input type="number" id="edit_cost" class="form-control" value="${event.Participation_cost || 0}">
+                        </div>
+                        <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="edit_registration" ${event.Registration_required == 1 ? 'checked' : ''}>
+                            <label>Требуется регистрация</label>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn">Сохранить</button>
+                            <button type="button" class="btn btn-outline" onclick="closeModal()">Отмена</button>
+                        </div>
+                    </form>
+                `;
+                document.getElementById('adminModal').classList.add('show');
+
+                document.getElementById('editEventForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const id = document.getElementById('edit_event_id').value;
+
+                    const getRes = await fetch(`/api/events/${id}`);
+                    const eventData = await getRes.json();
+
+                    await fetch(`/api/content/${eventData.ID_content}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            title: document.getElementById('edit_title').value,
+                            body: document.getElementById('edit_body').value
+                        })
+                    });
+
+                    const response = await fetch(`/api/events/${id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            event_datetime: document.getElementById('edit_datetime').value,
+                            event_location: document.getElementById('edit_location').value,
+                            organizer: document.getElementById('edit_organizer').value,
+                            registration_required: document.getElementById('edit_registration').checked ? 1 : 0,
+                            contact_person: document.getElementById('edit_contact').value,
+                            participation_cost: parseFloat(document.getElementById('edit_cost').value) || 0
+                        })
+                    });
+                    if (response.ok) {
+                        showAlert('Событие обновлено!', 'success');
+                        closeModal();
+                        setTimeout(() => location.reload(), 1000);
+                    } else {
+                        showAlert('Ошибка обновления', 'error');
+                    }
+                });
+            } catch (error) {
+                showAlert('Ошибка загрузки данных', 'error');
+            }
+        }
+
+        async function deleteEventItem(eventId) {
+            if (!confirm('Удалить это событие?')) return;
+            const response = await fetch(`/api/events/${eventId}`, { method: 'DELETE' });
+            if (response.ok) {
+                showAlert('Событие удалено', 'success');
+                setTimeout(() => location.reload(), 500);
+            } else {
+                showAlert('Ошибка удаления', 'error');
+            }
+        }
+
+        // ===== ОБЪЯВЛЕНИЯ =====
+        function showAddAnnouncementModal() {
+            document.getElementById('modalTitle').textContent = '➕ Добавить объявление';
+            document.getElementById('modalBody').innerHTML = `
+                <form id="addAnnouncementForm">
+                    <div class="form-group">
+                        <label>Заголовок *</label>
+                        <input type="text" id="ann_title" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Текст *</label>
+                        <textarea id="ann_body" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Дата проведения (необязательно)</label>
+                        <input type="date" id="ann_date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Целевая аудитория *</label>
+                        <select id="ann_audience" class="form-control" required>
+                            <option value="all_residents">👥 Все жители</option>
+                            <option value="businesses">💼 Бизнес</option>
+                            <option value="parents">👨‍👩‍👧‍👦 Родители</option>
+                            <option value="students">📚 Учащиеся</option>
+                            <option value="pensioners">👴 Пенсионеры</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Сохранить</button>
+                        <button type="button" class="btn btn-outline" onclick="closeModal()">Отмена</button>
+                    </div>
+                </form>
+            `;
+            document.getElementById('adminModal').classList.add('show');
+
+            document.getElementById('addAnnouncementForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const title = document.getElementById('ann_title').value;
+                const body = document.getElementById('ann_body').value;
+                const event_date = document.getElementById('ann_date').value || null;
+                const target_audience = document.getElementById('ann_audience').value;
+
+                try {
+                    const contentRes = await fetch('/api/content', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ title, body, content_type: 'announcement' })
+                    });
+                    const contentResult = await contentRes.json();
+
+                    if (contentRes.ok && contentResult.content_id) {
+                        const annRes = await fetch('/api/announcements', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                event_date: event_date,
+                                target_audience: target_audience,
+                                FK_content: contentResult.content_id
+                            })
+                        });
+                        if (annRes.ok) {
+                            showAlert('Объявление добавлено!', 'success');
+                            closeModal();
+                            setTimeout(() => location.reload(), 1000);
+                        } else {
+                            showAlert('Ошибка создания объявления', 'error');
+                        }
+                    }
+                } catch (error) {
+                    showAlert('Ошибка: ' + error, 'error');
+                }
+            });
+        }
+
+        async function editAnnouncementItem(announcementId) {
+            try {
+                const res = await fetch(`/api/announcements/${announcementId}`);
+                const announcement = await res.json();
+
+                document.getElementById('modalTitle').textContent = '✏️ Редактировать объявление';
+                document.getElementById('modalBody').innerHTML = `
+                    <form id="editAnnouncementForm">
+                        <input type="hidden" id="edit_ann_id" value="${announcement.ID_announcement}">
+                        <div class="form-group">
+                            <label>Заголовок *</label>
+                            <input type="text" id="edit_title" class="form-control" value="${escapeHtml(announcement.Title)}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Текст *</label>
+                            <textarea id="edit_body" class="form-control" rows="4" required>${escapeHtml(announcement.Body)}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Дата проведения</label>
+                            <input type="date" id="edit_date" class="form-control" value="${announcement.Event_date || ''}">
+                        </div>
+                        <div class="form-group">
+                            <label>Целевая аудитория</label>
+                            <select id="edit_audience" class="form-control" required>
+                                <option value="all_residents" ${announcement.Target_audience === 'all_residents' ? 'selected' : ''}>👥 Все жители</option>
+                                <option value="businesses" ${announcement.Target_audience === 'businesses' ? 'selected' : ''}>💼 Бизнес</option>
+                                <option value="parents" ${announcement.Target_audience === 'parents' ? 'selected' : ''}>👨‍👩‍👧‍👦 Родители</option>
+                                <option value="students" ${announcement.Target_audience === 'students' ? 'selected' : ''}>📚 Учащиеся</option>
+                                <option value="pensioners" ${announcement.Target_audience === 'pensioners' ? 'selected' : ''}>👴 Пенсионеры</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn">Сохранить</button>
+                            <button type="button" class="btn btn-outline" onclick="closeModal()">Отмена</button>
+                        </div>
+                    </form>
+                `;
+                document.getElementById('adminModal').classList.add('show');
+
+                document.getElementById('editAnnouncementForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const id = document.getElementById('edit_ann_id').value;
+
+                    const getRes = await fetch(`/api/announcements/${id}`);
+                    const annData = await getRes.json();
+
+                    await fetch(`/api/content/${annData.ID_content}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            title: document.getElementById('edit_title').value,
+                            body: document.getElementById('edit_body').value
+                        })
+                    });
+
+                    const response = await fetch(`/api/announcements/${id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            event_date: document.getElementById('edit_date').value || null,
+                            target_audience: document.getElementById('edit_audience').value
+                        })
+                    });
+                    if (response.ok) {
+                        showAlert('Объявление обновлено!', 'success');
+                        closeModal();
+                        setTimeout(() => location.reload(), 1000);
+                    } else {
+                        showAlert('Ошибка обновления', 'error');
+                    }
+                });
+            } catch (error) {
+                showAlert('Ошибка загрузки данных', 'error');
+            }
+        }
+
+        async function deleteAnnouncementItem(announcementId) {
+            if (!confirm('Удалить это объявление?')) return;
+            const response = await fetch(`/api/announcements/${announcementId}`, { method: 'DELETE' });
+            if (response.ok) {
+                showAlert('Объявление удалено', 'success');
+                setTimeout(() => location.reload(), 500);
+            } else {
+                showAlert('Ошибка удаления', 'error');
+            }
+        }
+
+        fetchWeather();
+        setInterval(fetchWeather, 30 * 60 * 1000);
+    </script>
+</body>
+</html>

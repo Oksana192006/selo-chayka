@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Портал села Чайка</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green-deep: #2d6a4f;
+            --green-forest: #40916c;
+            --green-meadow: #74c69d;
+            --green-light: #b7e4c7;
+            --brown-earth: #7b4b3a;
+            --brown-wood: #a57c5c;
+            --cream-warm: #fff9e6;
+            --cream-soft: #f8f0d5;
+            --text-dark: #2d3e2d;
+            --text-soft: #4a5b4a;
+            --shadow: 0 4px 20px rgba(45, 106, 79, 0.1);
+            --gradient-header: linear-gradient(135deg, #2d6a4f 0%, #40916c 50%, #74c69d 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff 0%, #fff9e6 100%);
+            --success: #10b981;
+            --error: #ef4444;
+            --danger: #dc2626;
+        }
+
+        body.dark-theme {
+            --green-deep: #1e4a3a;
+            --green-forest: #2c6e4f;
+            --green-meadow: #4c8b6c;
+            --green-light: #2c5a44;
+            --text-dark: #e8f0e8;
+            --text-soft: #c0d0c0;
+            --bg-main: #1a2a1a;
+            --card-bg: #2a3a2a;
+            --cream-warm: #2a3a2a;
+            --cream-soft: #2a3a2a;
+            --gradient-header: linear-gradient(135deg, #1e4a3a 0%, #2c6e4f 100%);
+            --gradient-card: linear-gradient(145deg, #2a3a2a 0%, #1e2e1e 100%);
+            --border-color: #3a5a3a;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        body.visual-impairment {
+            --green-deep: #000000;
+            --green-forest: #000000;
+            --green-meadow: #ffffff;
+            --text-dark: #000000;
+            --text-soft: #000000;
+            --bg-main: #ffffff;
+            --card-bg: #ffffff;
+            --border-color: #000000;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        body.visual-impairment .btn,
+        body.visual-impairment .nav-link {
+            font-size: 1rem;
+            padding: 0.8rem 1.5rem;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Montserrat', system-ui, sans-serif;
+            background: #f5f9f2;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .top-bar {
+            background: var(--green-deep);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--green-meadow);
+        }
+
+        .access-btn, .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .access-btn:hover, .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.02);
+        }
+
+        .access-btn.active, .theme-btn.active {
+            background: var(--green-meadow);
+            color: var(--green-deep);
+        }
+
+        .header {
+            background: var(--gradient-header);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path fill="white" d="M10,60 Q30,30 50,40 Q70,50 90,30 L90,100 L10,100 Z"/></svg>');
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 40, 0, 0.3);
+            position: relative;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            position: relative;
+        }
+
+        .nav {
+            background: white;
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--green-forest);
+        }
+
+        .nav-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: var(--green-light);
+            border-color: var(--green-meadow);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: var(--green-deep);
+            color: white;
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
+        }
+
+        .nav-link i {
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--green-deep);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--green-meadow);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-forest);
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--green-deep);
+            color: var(--green-deep);
+        }
+
+        .btn-outline:hover {
+            background: var(--green-deep);
+            color: white;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: scale(1.02);
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО - БЕЛЫЙ ФОН КАК В СОБЫТИЯХ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 90%;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #b7e4c7;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            color: #2d6a4f;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #2d6a4f;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #2d3e2d;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #b7e4c7;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: #f5f9f2;
+            color: #2d3e2d;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #2d6a4f;
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-admin-actions {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--green-light);
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .emergency-section {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 2px solid var(--danger);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency-section::after {
+            content: "⚠️";
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 4rem;
+            opacity: 0.2;
+        }
+
+        .emergency-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .emergency-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .emergency-header h3 {
+            font-size: 1.8rem;
+            color: var(--danger);
+            margin-bottom: 0.25rem;
+        }
+
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .emergency-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 6px solid var(--danger);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s;
+        }
+
+        .emergency-card:hover {
+            transform: translateX(5px);
+        }
+
+        .emergency-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .emergency-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--danger);
+            margin-bottom: 0.3rem;
+            letter-spacing: 1px;
+        }
+
+        .emergency-mobile {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: var(--gradient-card);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--green-light);
+            padding: 1.8rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(45, 106, 79, 0.15);
+        }
+
+        .contact-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--green-meadow), var(--green-deep), var(--green-meadow));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .contact-card:hover::before {
+            opacity: 1;
+        }
+
+        .contact-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient-header);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
+        }
+
+        .contact-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--green-deep);
+        }
+
+        .contact-position {
+            color: var(--green-forest);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .contact-category {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--green-light);
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .contact-details {
+            margin-top: 1.5rem;
+            background: #f5f9f2;
+            padding: 1.2rem;
+            border-radius: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-soft);
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green-forest);
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .contact-value {
+            flex: 1;
+            font-size: 0.95rem;
+        }
+
+        .contact-value a {
+            color: var(--green-deep);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .contact-value a:hover {
+            color: var(--green-forest);
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-soft);
+            grid-column: 1/-1;
+            background: var(--cream-warm);
+            border-radius: 40px;
+            border: 2px dashed var(--green-light);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--green-meadow);
+        }
+
+        .empty-state h3 {
+            font-size: 1.8rem;
+            color: var(--green-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+            border-left: 6px solid transparent;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #7f1d1d;
+        }
+
+        .alert i {
+            font-size: 1.2rem;
+        }
+
+        .footer {
+            background: var(--green-deep);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: "🌾🌾🌾";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            font-size: 4rem;
+            opacity: 0.1;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--green-light);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .footer-link:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+            .emergency-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-link {
+                justify-content: center;
+            }
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .contact-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .emergency-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .emergency-icon {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <button id="theme-light" class="theme-btn active">
+            <i class="fas fa-sun"></i> Светлая
+        </button>
+        <button id="theme-dark" class="theme-btn">
+            <i class="fas fa-moon"></i> Темная
+        </button>
+        <button id="visual-impairment-btn" class="access-btn">
+            <i class="fas fa-eye"></i> Версия для слабовидящих
+        </button>
+    </div>
+
+    <header class="header">
+        <h1>📞 Контакты</h1>
+        <p>Контактная информация администрации и служб села</p>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-links">
+                <a href="/" class="nav-link">
+                    <i class="fas fa-home"></i> Главная
+                </a>
+                <a href="/news" class="nav-link">
+                    <i class="fas fa-newspaper"></i> Новости
+                </a>
+                <a href="/announcements" class="nav-link">
+                    <i class="fas fa-bullhorn"></i> Объявления
+                </a>
+                <a href="/events" class="nav-link">
+                    <i class="fas fa-calendar-alt"></i> События
+                </a>
+                <a href="/forum" class="nav-link">
+                    <i class="fas fa-comments"></i> Форум
+                </a>
+                <a href="/contacts" class="nav-link active">
+                    <i class="fas fa-address-book"></i> Контакты
+                </a>
+                <a href="/historical" class="nav-link">
+                    <i class="fas fa-scroll"></i> История
+                </a>
+                <a href="/attractions" class="nav-link">
+                    <i class="fas fa-landmark"></i> Достопримечательности
+                </a>
+                <a href="/honor_board" class="nav-link">
+                    <i class="fas fa-award"></i> Доска почета
+                </a>
+                <a href="/documents" class="nav-link"><i class="fas fa-file-alt"></i> Документы</a>
+                {% if is_logged_in and is_admin %}
+                </a>
+                {% endif %}
+                {% if is_logged_in %}
+                <a href="/logout" class="nav-link" style="background: #e74c3c; color: white;">
+                    <i class="fas fa-sign-out-alt"></i> Выйти ({{ username }})
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                        <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' }}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="page-header">
+            <h2 class="section-title">
+                <i class="fas fa-address-book"></i> Контактная информация
+            </h2>
+            {% if is_admin %}
+            <button class="btn btn-primary" onclick="showAddContactModal()">
+                <i class="fas fa-plus"></i> Добавить контакт
+            </button>
+            {% endif %}
+        </div>
+
+        <!-- Экстренные контакты (видны всем) -->
+        <div class="emergency-section">
+            <div class="emergency-header">
+                <div class="emergency-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div>
+                    <h3>Экстренные службы</h3>
+                    <p style="color: #7f1d1d; font-size: 1rem;">Круглосуточные телефоны для вызова в чрезвычайных ситуациях</p>
+                </div>
+            </div>
+
+            <div class="emergency-grid">
+                <div class="emergency-card">
+                    <div class="emergency-title"><i class="fas fa-fire-extinguisher"></i> Пожарная охрана</div>
+                    <div class="emergency-number">01 | 101</div>
+                    <div class="emergency-mobile"><i class="fas fa-mobile-alt"></i> С мобильного: 010</div>
+                </div>
+                <div class="emergency-card">
+                    <div class="emergency-title"><i class="fas fa-shield-alt"></i> Полиция</div>
+                    <div class="emergency-number">02 | 102</div>
+                    <div class="emergency-mobile"><i class="fas fa-mobile-alt"></i> С мобильного: 020</div>
+                </div>
+                <div class="emergency-card">
+                    <div class="emergency-title"><i class="fas fa-ambulance"></i> Скорая помощь</div>
+                    <div class="emergency-number">03 | 103</div>
+                    <div class="emergency-mobile"><i class="fas fa-mobile-alt"></i> С мобильного: 030</div>
+                </div>
+                <div class="emergency-card">
+                    <div class="emergency-title"><i class="fas fa-gas-pump"></i> Газовая служба</div>
+                    <div class="emergency-number">04 | 104</div>
+                    <div class="emergency-mobile"><i class="fas fa-mobile-alt"></i> С мобильного: 040</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Список контактов -->
+        <div class="contacts-grid">
+            {% if contacts %}
+                {% for contact in contacts %}
+                <div class="contact-card" data-contact-id="{{ contact.ID_contact }}">
+                    <div class="contact-header">
+                        <div class="contact-avatar">
+                            {% set words = contact.Full_name.split() %}
+                            {{ (words[0][0] if words|length > 0 else '') + (words[1][0] if words|length > 1 else '') }}
+                        </div>
+                        <div class="contact-info">
+                            <h3>{{ contact.Full_name }}</h3>
+                            <div class="contact-position"><i class="fas fa-briefcase"></i> {{ contact.Position_title }}</div>
+                            {% if contact.Category_name %}
+                            <span class="contact-category">{{ contact.Category_name }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="contact-details">
+                        {% if contact.Phone_number %}
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-value"><a href="tel:{{ contact.Phone_number }}">{{ contact.Phone_number }}</a></div>
+                        </div>
+                        {% endif %}
+                        {% if contact.Email %}
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-value"><a href="mailto:{{ contact.Email }}">{{ contact.Email }}</a></div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if is_admin %}
+                    <div class="contact-admin-actions">
+                        <button class="btn btn-outline btn-sm" onclick="editContact({{ contact.ID_contact }})">
+                            <i class="fas fa-edit"></i> Редактировать
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteContact({{ contact.ID_contact }})">
+                            <i class="fas fa-trash"></i> Удалить
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-address-book"></i>
+                <h3>Контактов пока нет</h3>
+                <p>Данные о контактах загружаются администрацией</p>
+                {% if is_admin %}
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="showAddContactModal()">
+                    <i class="fas fa-plus"></i> Добавить первый контакт
+                </button>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>📞 Контакты села Чайка</h3>
+                    <p>Единый справочник контактной информации администрации и служб</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Разделы</h3>
+                    <div class="footer-links">
+                        <a href="/news" class="footer-link"><i class="fas fa-newspaper"></i> Новости</a>
+                        <a href="/announcements" class="footer-link"><i class="fas fa-bullhorn"></i> Объявления</a>
+                        <a href="/events" class="footer-link"><i class="fas fa-calendar-alt"></i> События</a>
+                        <a href="/forum" class="footer-link"><i class="fas fa-comments"></i> Форум</a>
+                        <a href="/contacts" class="footer-link"><i class="fas fa-address-book"></i> Контакты</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Режим работы</h3>
+                    <div class="footer-links">
+                        <span><i class="fas fa-clock"></i> Администрация: Пн-Пт 9:00-17:00</span>
+                        <span><i class="fas fa-clock"></i> Школа: Пн-Пт 9:00-17:00</span>
+                        <span><i class="fas fa-clock"></i> Детский сад: Пн-Пт 9:00-18:00</span>
+                        <span><i class="fas fa-clock"></i> Больница: Пн-Пт 9:00-15:00</span>
+                        <span><i class="fas fa-clock"></i> Дом культура: Вт-Сб 9:00-16:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">© {{ year }} Портал села Чайка</div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для добавления/редактирования контакта - БЕЛЫЙ ФОН -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Добавление контакта</h3>
+                <span class="close-modal" onclick="closeContactModal()">&times;</span>
+            </div>
+            <form id="contactForm">
+                <input type="hidden" id="contact_id">
+                <div class="form-group">
+                    <label>ФИО *</label>
+                    <input type="text" id="contact_full_name" class="form-control" required placeholder="Введите ФИО">
+                </div>
+                <div class="form-group">
+                    <label>Должность *</label>
+                    <input type="text" id="contact_position" class="form-control" required placeholder="Введите должность">
+                </div>
+                <div class="form-group">
+                    <label>Телефон *</label>
+                    <input type="text" id="contact_phone" class="form-control" required placeholder="+7 (xxx) xxx-xx-xx">
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="contact_email" class="form-control" required placeholder="example@mail.ru">
+                </div>
+                <div class="form-group">
+                    <label>Категория *</label>
+                    <select id="contact_category" class="form-control" required>
+                        <option value="">-- Выберите категорию --</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-outline" onclick="closeContactModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==================== ТЕМА И СЛАБОВИДЯЩИЕ ====================
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-theme');
+                localStorage.setItem('theme', 'light');
+            }
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(theme === 'dark' ? 'theme-dark' : 'theme-light').classList.add('active');
+        }
+
+        function setVisualImpairment(enabled) {
+            if (enabled) {
+                document.body.classList.add('visual-impairment');
+                localStorage.setItem('visualImpairment', 'true');
+            } else {
+                document.body.classList.remove('visual-impairment');
+                localStorage.setItem('visualImpairment', 'false');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') setTheme('dark');
+        else setTheme('light');
+
+        const savedVI = localStorage.getItem('visualImpairment');
+        if (savedVI === 'true') {
+            document.body.classList.add('visual-impairment');
+            document.getElementById('visual-impairment-btn').classList.add('active');
+        }
+
+        document.getElementById('theme-light').addEventListener('click', () => setTheme('light'));
+        document.getElementById('theme-dark').addEventListener('click', () => setTheme('dark'));
+        document.getElementById('visual-impairment-btn').addEventListener('click', function() {
+            const isActive = document.body.classList.contains('visual-impairment');
+            setVisualImpairment(!isActive);
+            this.classList.toggle('active');
+        });
+
+        // ==================== ЗАГРУЗКА КАТЕГОРИЙ ====================
+        let categories = [];
+
+        async function loadCategories() {
+            try {
+                const response = await fetch('/api/contact_categories');
+                categories = await response.json();
+
+                const select = document.getElementById('contact_category');
+                if (select) {
+                    select.innerHTML = '<option value="">-- Выберите категорию --</option>';
+                    if (categories && categories.length > 0) {
+                        categories.forEach(cat => {
+                            select.innerHTML += `<option value="${cat.ID_category}">${cat.Category_name}</option>`;
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки категорий:', error);
+            }
+        }
+
+        // ==================== АДМИН-ФУНКЦИИ ====================
+
+        function showAlert(message, type) {
+            const container = document.querySelector('.container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            container.insertBefore(alert, container.firstChild);
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('show');
+        }
+
+        async function showAddContactModal() {
+            await loadCategories();
+            document.getElementById('modalTitle').textContent = '➕ Добавить контакт';
+            document.getElementById('contact_id').value = '';
+            document.getElementById('contact_full_name').value = '';
+            document.getElementById('contact_position').value = '';
+            document.getElementById('contact_phone').value = '';
+            document.getElementById('contact_email').value = '';
+            document.getElementById('contact_category').value = '';
+            document.getElementById('contactModal').classList.add('show');
+        }
+
+        async function editContact(contactId) {
+            try {
+                await loadCategories();
+                const response = await fetch(`/api/contacts/${contactId}`);
+                const contact = await response.json();
+
+                document.getElementById('modalTitle').textContent = '✏️ Редактировать контакт';
+                document.getElementById('contact_id').value = contact.ID_contact;
+                document.getElementById('contact_full_name').value = contact.Full_name;
+                document.getElementById('contact_position').value = contact.Position_title;
+                document.getElementById('contact_phone').value = contact.Phone_number;
+                document.getElementById('contact_email').value = contact.Email;
+                document.getElementById('contact_category').value = contact.FK_category;
+                document.getElementById('contactModal').classList.add('show');
+            } catch (error) {
+                showAlert('Ошибка загрузки данных контакта', 'error');
+            }
+        }
+
+        async function deleteContact(contactId) {
+            if (!confirm('Вы уверены, что хотите удалить этот контакт?')) return;
+            try {
+                const response = await fetch(`/api/contacts/${contactId}`, { method: 'DELETE' });
+                if (response.ok) {
+                    showAlert('Контакт удален', 'success');
+                    setTimeout(() => location.reload(), 500);
+                } else {
+                    const data = await response.json();
+                    showAlert(data.error || 'Ошибка при удалении', 'error');
+                }
+            } catch (error) {
+                showAlert('Ошибка соединения с сервером', 'error');
+            }
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const categoryValue = document.getElementById('contact_category').value;
+            if (!categoryValue) {
+                showAlert('Выберите категорию', 'error');
+                return;
+            }
+
+            const contactId = document.getElementById('contact_id').value;
+            const contactData = {
+                Full_name: document.getElementById('contact_full_name').value,
+                Position_title: document.getElementById('contact_position').value,
+                Phone_number: document.getElementById('contact_phone').value,
+                Email: document.getElementById('contact_email').value,
+                FK_category: parseInt(categoryValue)
+            };
+
+            const url = contactId ? `/api/contacts/${contactId}` : '/api/contacts';
+            const method = contactId ? 'PUT' : 'POST';
+
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(contactData)
+                });
+                if (response.ok) {
+                    showAlert(contactId ? 'Контакт обновлен' : 'Контакт добавлен', 'success');
+                    closeContactModal();
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    const data = await response.json();
+                    showAlert(data.error || 'Ошибка при сохранении', 'error');
+                }
+            } catch (error) {
+                showAlert('Ошибка соединения с сервером', 'error');
+            }
+        });
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target === modal) {
+                closeContactModal();
+            }
+        }
+    </script>
+</body>
+</html>
